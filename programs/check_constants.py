@@ -1,7 +1,9 @@
 """The constants of "Three-layer orders dominate the causal set path sum near zero coupling" (table in Section 3).
 
 Every numerical inequality between constants that the proof uses is checked, with the place where it is used.
-All numbers are decimal numbers with 90 digits.  Last line: ALL CHECKS PASSED
+All numbers are decimal numbers with 90 digits.  Last line: RESULT ALL CHECKS PASSED
+
+The numbers of sections, lemmas and formulas are those of version 1.2 of the paper.
 """
 from decimal import Decimal as D, getcontext
 
@@ -86,4 +88,4 @@ for name, c in (('link action', 1), ('d = 2', 2), ('d = 4', 16)):
     print('%-12s b_0 = 3e-28 / max|c_j| = %.1e' % (name, b0) + ('   discreteness length %.1e Planck lengths' % (b0 * planck).sqrt() if c == 16 else ''))
 other = min(xi ** 2 / 4 / (3 * C[4]), (a * eta1 / 96 - L3 * eta0) / D('0.6'))
 print('without the conditions from Lemma 9 delta could be about %.0e (K = 4)' % other)
-print('ALL CHECKS PASSED')
+print('RESULT ALL CHECKS PASSED')

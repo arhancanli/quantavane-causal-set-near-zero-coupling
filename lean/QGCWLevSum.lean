@@ -1,7 +1,7 @@
 import QGCWBlock
 import QGCWSum
 
-/-! # Lemma 10 for level maps (step S1 of PLAN.md) -/
+/-! # Lemma 10 for level maps -/
 
 namespace QGCW
 open Finset

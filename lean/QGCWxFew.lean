@@ -162,7 +162,7 @@ theorem no_core_few {K : ℕ} (hK : 1 ≤ K) {η0 : ℝ} (h0 : 0 < η0) (hb : 46
     exact_mod_cast hsub
   linarith
 
-/-- **Lemma 3 of `part3/CLAIM.md`** (S5 of PLAN.md): the exceptional diagrams are few. -/
+/-- **The lemma on exceptional diagrams in the paper, version 1.0**: they are few. -/
 theorem exc_few {η0 : ℝ} (h0 : 0 < η0) (h1 : η0 ≤ 1 / 100000) : ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
     (((diags n).filter fun H => ¬ Good (n / 100) ⌊η0 * n⌋₊ H).card : ℝ) ≤ 2 ^ ((1 / 4 - c) * (n : ℝ) ^ 2) := by
   obtain ⟨K, hKK⟩ := exists_nat_ge (1 + 46 / η0)

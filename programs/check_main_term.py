@@ -8,7 +8,9 @@
   part 3   the four-level sum M_n and the bound of Lemma 16, floating point
   part 4   the exact sums Z_n(z) for n <= 11 and the numbers of orders for n <= 18 against T_n
 
-Usage: python3 check_main_term.py       (reads link_polynomials.txt)      Last line: ALL CHECKS PASSED
+Usage: python3 check_main_term.py       (reads link_polynomials.txt)      Last line: RESULT ALL CHECKS PASSED
+
+The numbers of sections, lemmas and formulas are those of version 1.2 of the paper.
 """
 import cmath
 import itertools
@@ -167,4 +169,4 @@ if __name__ == '__main__':
     part3()
     part4()
     print('time %.0f s' % (time.time() - T0))
-    print('ALL CHECKS PASSED')
+    print('RESULT ALL CHECKS PASSED')

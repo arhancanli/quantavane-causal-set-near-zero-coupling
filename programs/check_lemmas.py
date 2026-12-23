@@ -7,7 +7,9 @@ Everything is integer arithmetic on small cases.  The estimates for large n in t
   part 3   Lemma 13: short intervals in random diagrams with 13 to 16 points
   part 4   Lemma 10 and Lemma 11 with complete bipartite levels
 
-Usage: python3 check_lemmas.py          Last line: ALL CHECKS PASSED
+Usage: python3 check_lemmas.py          Last line: RESULT ALL CHECKS PASSED
+
+The numbers of sections, lemmas and formulas are those of version 1.2 of the paper.
 """
 import itertools
 import random
@@ -371,4 +373,4 @@ if __name__ == '__main__':
     part3(400, 7)
     part4(3000, 5)
     print('time %.0f s' % (time.time() - T0))
-    print('ALL CHECKS PASSED')
+    print('RESULT ALL CHECKS PASSED')

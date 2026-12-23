@@ -5,27 +5,45 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# run_and_check.sh requires the line "RESULT ALL CHECKS PASSED" in the whole output of a program
+# and stops if the program ends with an error or if the word FAILED or VIOLATION occurs.
 jobs:
-  programs:
+  theorem1:
+    name: Theorem 1 (explicit range)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
       run:
+        shell: bash
         working-directory: programs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Constants of the proof
-        run: |
-          python3 check_constants.py | tee out.txt
-          test "$(tail -n 1 out.txt)" = "ALL CHECKS PASSED"
+      - run: python3 -m pip install mpmath==1.4.1 numpy
+      - name: Inequalities between the constants, interval arithmetic
+        run: ./run_and_check.sh python3 explicit_range_constants.py
+      - name: Constants, second derivation
+        run: ./run_and_check.sh python3 explicit_range_constants_2.py
+      - name: Exact statements on small cases
+        run: ./run_and_check.sh python3 explicit_range_lemmas.py
+  version12:
+    name: Programs of version 1.2
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Constants of version 1.2
+        run: ./run_and_check.sh python3 check_constants.py
       - name: Main term
-        run: |
-          python3 check_main_term.py | tee out.txt
-          test "$(tail -n 1 out.txt)" = "ALL CHECKS PASSED"
+        run: ./run_and_check.sh python3 check_main_term.py
       - name: Structural lemmas on small cases
-        run: |
-          python3 check_lemmas.py | tee out.txt
-          test "$(tail -n 1 out.txt)" = "ALL CHECKS PASSED"
+        run: ./run_and_check.sh python3 check_lemmas.py

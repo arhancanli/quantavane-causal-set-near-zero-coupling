@@ -1,6 +1,6 @@
 import QGCFLinks
 
-/-! # Diagrams, conflicts, free links (Lemmas 1 and 2 of `part3/CLAIM.md`, link action)
+/-! # Diagrams, conflicts, free links (Lemmas 1 and 2 of the paper, version 1.0, link action)
 
 `Finset (V × V)` is a digraph. `Rp H a b`: directed path of length at least 1; `Rs H a b`: length at least 0.
 `IsDiag H`: acyclic and without a bypass (a path `p ⇝ m ⇝ q` next to an edge `(p, q)`).

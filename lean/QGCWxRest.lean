@@ -152,7 +152,7 @@ theorem exc_rest {η0 : ℝ} (h0 : 0 < η0) (h1 : η0 ≤ 1 / 100000) : ∃ c : 
   have : c ≤ c0 := by rw [hc]; exact min_le_left _ _
   linarith
 
-/-- The value of `η₀` in PLAN.md is admissible. -/
+/-- The value of `η₀` used here is admissible. -/
 example : ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
     (((diags n).filter fun H => ¬ Good (n / 100) ⌊(5 / 10 ^ 23 : ℝ) * n⌋₊ H).card : ℝ) ≤ 2 ^ ((1 / 4 - c) * (n : ℝ) ^ 2) :=
   exc_few (by norm_num) (by norm_num)
