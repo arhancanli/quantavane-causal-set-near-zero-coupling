@@ -1,4 +1,5 @@
 import QGCWsMain
+import QGCKThm
 /-! Prints the definitions, the main statements and the axioms they use. -/
 #print QGCW.Z
 #print QGCW.T
@@ -15,3 +16,21 @@ import QGCWsMain
 #print axioms QGCW.Z_eq
 #print axioms QGCW.T_ne_zero
 #print axioms QGCW.exc_few
+#print QGCW.Zw
+#print QGCW.Zact
+#check @QGCW.mainK
+#check @QGCW.no_zerosK
+#check @QGCW.T_theta
+#check @QGCW.limit_link
+#check @QGCW.limit_act
+#check @QGCW.size_act
+#check @QGCW.limit_d2
+#check @QGCW.limit_d4
+#print axioms QGCW.mainK
+#print axioms QGCW.no_zerosK
+#print axioms QGCW.T_theta
+#print axioms QGCW.limit_link
+#print axioms QGCW.limit_act
+#print axioms QGCW.size_act
+#print axioms QGCW.limit_d2
+#print axioms QGCW.limit_d4
