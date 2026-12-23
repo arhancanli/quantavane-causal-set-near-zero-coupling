@@ -3,6 +3,7 @@ import QGCKThm
 import QGCDStatements
 import QGCEStatements
 import QGCUStatements
+import QGCRStatements
 /-! Prints the definitions, the main statements and the axioms they use. -/
 #print QGCW.Z
 #print QGCW.T
@@ -71,3 +72,13 @@ import QGCUStatements
 #print axioms OrderClasses.classes_actions
 #check @OrderClasses.classes_actions_limit
 #print axioms OrderClasses.classes_actions_limit
+#print LinkPhase12.StrictOrd
+#print LinkPhase12.linkNumber
+#print LinkPhase12.pathSum
+#print LinkPhase12.threeLayer
+#check @LinkPhase12.link_action_phase
+#check @LinkPhase12.link_action_limit
+#check @LinkPhase12.link_action_ne_zero
+#print axioms LinkPhase12.link_action_phase
+#print axioms LinkPhase12.link_action_limit
+#print axioms LinkPhase12.link_action_ne_zero
