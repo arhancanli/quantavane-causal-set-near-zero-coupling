@@ -29,7 +29,7 @@ def t_sum(n, z):
 
 
 def kr_sum(n):
-    """Kleitman and Rothschild 1975, as printed in Proemel 1987, p. 91."""
+    """Kleitman and Rothschild 1975, with i, j = sizes of the bottom and the middle layer (Proemel 1987, p. 91, prints 2^i in both factors)."""
     return sum(comb(n, i) * comb(n - i, j) * (2 ** i - 1) ** j * (2 ** j - 1) ** (n - i - j)
                for i in range(1, n + 1) for j in range(1, n - i + 1))
 

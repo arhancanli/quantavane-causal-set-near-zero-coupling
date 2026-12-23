@@ -28,6 +28,30 @@ jobs:
         run: ./run_and_check.sh python3 explicit_range_constants_2.py
       - name: Exact statements on small cases
         run: ./run_and_check.sh python3 explicit_range_lemmas.py
+  theorem3:
+    name: Theorem 3 (isomorphism classes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install mpmath==1.4.1
+      - name: Inequalities between the constants, interval arithmetic
+        run: ./run_and_check.sh python3 isomorphism_classes_constants.py
+      - name: Sum over isomorphism classes as a sum over permutations, n up to 6
+        run: |
+          g++ -O2 -std=c++17 isomorphism_classes_burnside.cpp -o burnside.out
+          ./run_and_check.sh ./burnside.out
+      - name: Expansion for the diagrams fixed by a permutation, small cases
+        run: |
+          g++ -O2 -std=c++17 isomorphism_classes_expansion.cpp -o expansion.out
+          ./run_and_check.sh ./expansion.out
   version12:
     name: Programs of version 1.2
     runs-on: ubuntu-latest
