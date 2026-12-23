@@ -10,7 +10,7 @@
 \emergencystretch=1.5em
 \title{Three-layer orders dominate\\the causal set path sum near zero coupling}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 2.5, 23 December 2026}
+\date{Preprint, version 2.6, 23 December 2026}
 \begin{document}
 \maketitle
 
@@ -32,7 +32,19 @@ Kleitman and Rothschild \cite{KR} proved that almost all partial orders on $n$ l
 Loomis and Carlip \cite{LC} computed the sum over two-layer orders to leading order. It is large at weak coupling and small in a window of larger couplings, which in $d=4$ begins at $\ell=1.136\,\ell_p$ (value corrected in \cite{CCS2}). Mathur, Singh and Surya \cite{MSS} showed, to leading order, that the link action suppresses the typical three-layer orders, and other layered orders with few layers, in the same range of couplings; they also found a class of orders, layered orders together with isolated points, that no coupling suppresses.
 Carlip, Carlip and Surya \cite{CCS1,CCS2} showed that for typical layered orders the full action reduces to the link action to leading order, so that these orders are suppressed in the same range; see also \cite{C}.
 
-All these results concern parts of the sum. For the whole sum we know of two results. In \cite{CanA} it is shown that $|Z_n(b)|\le2^{-cn^2}|\Omega_n|$ for large $n$ if $bc_0\notin2\pi\mathbb Z$. In \cite{CanB} it is shown that $|Z_n(b)|\ge2^{(1/4-\eta)n^2}$ for most small $b$, outside an exceptional set of small measure which may depend on $n$; and that for the link action $n^{-2}\log|Z_n(b)|$ is close to $\frac14\log|1+e^{ib}|$ in the mean over small $b$. This left open whether the limit exists at a single small $b\ne0$ and has this value, whether exceptional couplings really occur near $0$, what the law is for $d=2$ and $d=4$, and which orders give the main part of the sum.
+\medskip\noindent\textbf{Preprints on classes of layered orders.} Four preprints on Zenodo, all older than the first version of this paper, study exact sums over classes of layered orders in place of leading-order estimates. None of them treats the sum over all orders. We found them on 23 December 2026, after version 2.5 of this paper was public. We compared the statements and did not check the proofs.
+
+S.~Kaneko \cite{Kan} (7 October 2026) finds a class of three-layer orders, with $e^{(\ln2/8)n^2+O(n\ln n)}$ members, whose sum with the link action is $e^{0.049n^2+O(n\ln n)}$ at the phase $2.6$ per link, where the leading-order estimates predict suppression.
+
+An anonymous preprint \cite{An} (2 December 2026) treats the two-layer orders. If each isomorphism class is counted once, the sum is $e^{(\ln2/8)n^2+O(n\ln n)}$ at the phase $\pi$ per link, and in the window of couplings of \cite{LC} it is exponentially large in $n^2$ for infinitely many $n$ on a set of couplings of positive measure. The sum over labelled two-layer orders is there neither exponentially large nor exponentially small in $n^2$, except on a set of couplings of dimension zero. So neither sum follows the leading-order estimate.
+
+D.~Rozhkov \cite{Roz} (6 December 2026) studies three-layer orders with $m$, $2m$ and $m$ elements in the layers and the full action in $d=4$. At every fixed phase per link outside $2\pi\mathbb Z$ the sum divided by the number of orders tends to zero; at the phase $\pi$ the sum itself grows at least exponentially along two sequences of sizes.
+
+D.~V.~Vi \cite{Vi} (14 December 2026) takes three fixed layers with $\frac n4$, $\frac n2$, $\frac n4$ elements and the full action in $d=4$. For each phase per link in $(\frac{2\pi}3,\frac{4\pi}3)$ the sum is at most $e^{-cn^2}$ times the number of configurations.
+
+For two-layer orders and couplings in the window of \cite{LC}, \cite{An} finds that the sum over isomorphism classes and the sum over labelled orders divided by $n!$ behave quite differently. By Theorem~\ref{unl} the corresponding full sums agree near zero coupling. So this agreement should not be expected at every coupling.
+
+All the results named so far concern parts of the sum. For the whole sum we know of two results. In \cite{CanA} it is shown that $|Z_n(b)|\le2^{-cn^2}|\Omega_n|$ for large $n$ if $bc_0\notin2\pi\mathbb Z$. In \cite{CanB} it is shown that $|Z_n(b)|\ge2^{(1/4-\eta)n^2}$ for most small $b$, outside an exceptional set of small measure which may depend on $n$; and that for the link action $n^{-2}\log|Z_n(b)|$ is close to $\frac14\log|1+e^{ib}|$ in the mean over small $b$. This left open whether the limit exists at a single small $b\ne0$ and has this value, whether exceptional couplings really occur near $0$, what the law is for $d=2$ and $d=4$, and which orders give the main part of the sum.
 The present paper answers these questions in a neighbourhood of $b=0$ of explicit size.
 
 \subsection*{The theorems}
@@ -55,8 +67,11 @@ So the two natural sums over causal sets, with the weight $1$ for each isomorphi
 
 \medskip\noindent\textbf{What is proved in Lean.} Theorem~\ref{main} and the growth rate in Corollary~\ref{expo}(b) are proved in Lean~4, with $\delta$ not explicit. For the link action, $K=1$, Theorem~\ref{explicit} is proved in Lean~4 in its full range, with a smaller error: there is $n_0$ such that for all $n\ge n_0$ and all real $b$ at distance at most $0.12$ from $2\pi\mathbb Z$ one has $|Z_n(e^{ib})-T_n(e^{ib})|\le2^{-n/1000}|T_n(e^{ib})|$. For these $b$ the limit of $n^{-2}\log|Z_n|$, and $Z_n\ne0$ for $n\ge n_0$, are proved there too. This is a second proof of the statement. It is not a check of Sections \ref{conv} to \ref{end}. For all $K\le4$ and \emph{all} $w_1,w_2,w_3$ of modulus $1$ a part of Theorem~\ref{explicit} is proved in Lean~4: there is $n_0$ such that for all $n\ge n_0$, all real $b$ at distance at most $\frac1{100}$ from $2\pi\mathbb Z$ and all these $w_j$ one has $|Z_n(e^{ib},w)-T_n(e^{ib})|\le2^{-n/700}|T_n(e^{ib})|$. This contains the actions for $d=2$ and $d=4$. For the link action the error in this smaller range is $2^{-n/400}$. For these $b$ the limit of $n^{-2}\log|Z_n|$, and $Z_n\ne0$ for $n\ge n_0$, are also proved there. For the same $b$ and $w_j$ the first inequality of Theorem~\ref{unl} on isomorphism classes is proved in Lean~4 as it stands, and the second one with the weaker error $2^{-n/1800}$ in place of $2^{-0.36n}$; the limit of $n^{-2}\log|U_n|$ and $U_n\ne0$ for $n\ge n_0$ are proved too. The formal proof for isomorphism classes is not the proof given in Section~\ref{classes}. The number $n_0$ is not explicit. In $d=4$ the range around $b=0$ consists of the lengths $\ell\le0.078\,\ell_p$, about $0.39\sqrt{\hbar G}$; this conversion is not part of the formal statement. The following is \emph{not} proved in Lean: between $\frac1{100}$ and $0.12$, Theorem~\ref{explicit} for $2\le K\le4$, that is also for $d=2$ and $d=4$, and Theorem~\ref{unl}, also for the link action; the exponent $0.36$ in Theorem~\ref{unl}; and the statement on the orders that are not regular three-layer orders. Their proofs are by hand, with two quoted results (Theorem~\ref{EFR}, itself proved in Lean, and the count of Kleitman and Rothschild), and the numerical constants are checked by programs. Details are in the last sections.
 
-\subsection*{What is new in version 2.5}
-Theorem~\ref{explicit} for the link action is now proved in Lean~4 in its full range $0.12$, with the error $2^{-n/1000}$. The theorems and their proofs by hand are those of version 2.1.
+\subsection*{What is new in version 2.6}
+Credit to the preprints \cite{Kan,An,Roz,Vi} on classes of layered orders. The theorems, the proofs and the Lean files are those of version 2.5.
+
+\subsection*{What was new in version 2.5}
+Theorem~\ref{explicit} for the link action was proved in Lean~4 in its full range $0.12$, with the error $2^{-n/1000}$. The theorems and their proofs by hand are those of version 2.1.
 
 \subsection*{What was new in version 2.4}
 The sum over isomorphism classes was treated in Lean~4 too, in the range $\frac1{100}$. The theorems and their proofs by hand are those of version 2.1.
@@ -1003,5 +1018,9 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{Pro} H.~J.~Pr\"omel, Aspects of asymptotic graph theory, 15th S\'eminaire Lotharingien, Publ.\ I.R.M.A.\ Strasbourg 340/S-15 (1987) 89--95.
 \bibitem{ProU} H.~J.~Pr\"omel, Counting unlabeled structures, J.\ Combin.\ Theory Ser.\ A 44 (1987) 83--93.
 \bibitem{PST} H.~J.~Pr\"omel, A.~Steger, A.~Taraz, Phase transitions in the evolution of partial orders, J.\ Combin.\ Theory Ser.\ A 94 (2001) 230--275.
+\bibitem{Kan} S.~Kaneko, Incomplete phase cancellation in the causal set path sum over layered orders, preprint, Zenodo, 7 October 2026, doi:10.5281/zenodo.23128024.
+\bibitem{An} Anonymous, Exact two-level causal-set path sums and the leading-entropy suppression estimate, preprint, Zenodo, 2 December 2026, doi:10.5281/zenodo.24751936.
+\bibitem{Roz} D.~Rozhkov, Coherence and nonvanishing of three-layer causal-set path sums with the local four-dimensional BDG action, preprint, Zenodo, 6 December 2026, doi:10.5281/zenodo.24890587.
+\bibitem{Vi} D.~V.~Vi, The Kleitman--Rothschild causal face complex, non-Gaussian BDG interference preservation, and four analytical no-go theorems closing static uniform-counting phase sums, preprint, Zenodo, 14 December 2026, doi:10.5281/zenodo.25191827.
 \end{thebibliography}
 \end{document}
