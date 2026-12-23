@@ -1,6 +1,7 @@
 import QGCWsMain
 import QGCKThm
 import QGCDStatements
+import QGCEStatements
 /-! Prints the definitions, the main statements and the axioms they use. -/
 #print QGCW.Z
 #print QGCW.T
@@ -45,3 +46,15 @@ import QGCDStatements
 #print axioms LinkPhase.link_action_limit
 #check @LinkPhase.link_action_ne_zero
 #print axioms LinkPhase.link_action_ne_zero
+#check @IntervalAction.all_weights
+#print axioms IntervalAction.all_weights
+#check @IntervalAction.all_weights_ne_zero
+#print axioms IntervalAction.all_weights_ne_zero
+#check @IntervalAction.all_weights_limit
+#print axioms IntervalAction.all_weights_limit
+#check @IntervalAction.d2_d4
+#print axioms IntervalAction.d2_d4
+#check @IntervalAction.d2_limit
+#print axioms IntervalAction.d2_limit
+#check @IntervalAction.d4_limit
+#print axioms IntervalAction.d4_limit
