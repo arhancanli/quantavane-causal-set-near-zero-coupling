@@ -3,3 +3,6 @@ __pycache__/
 *.log
 *.aux
 *.out
+.lake/
+lake-manifest.json
+*.olean

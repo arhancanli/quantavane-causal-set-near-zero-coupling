@@ -1,6 +1,6 @@
 # Three-layer orders dominate the causal set path sum near zero coupling
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed. Not yet proved in Lean.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). The theorem for the link action is proved in Lean 4. Not peer reviewed.
 
 In causal set theory spacetime is a finite partial order, and quantum gravity is a sum Z(b) over all of them, weighted by exp(i b S) with the Benincasa-Dowker-Glaser action S. Here S is scaled so that b is the phase per link.
 Almost all partial orders have three layers and do not look like a spacetime. Do the phases remove them from the sum?
@@ -33,9 +33,19 @@ If you know an earlier result of this kind, please open an issue and it will be 
 One may not take absolute values of n²/4 links, because the loss is exponential in n². One may do so for the links at k exceptional elements: the loss is then 2^(O(b) kn), and k exceptional elements are rarer by a factor 2^(-ckn).
 So the sum is written exactly, by inclusion and exclusion, as a signed sum over sets of exceptional elements, in such a way that all other links stay free bits. The coupling has to be small compared with the constant c and with the constants of a counting argument, and these are very small.
 
+## Checked by Lean
+For the link action the theorem is proved in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms (folder `lean`; [public build](https://github.com/arhancanli/quantavane-causal-set-near-zero-coupling/actions/workflows/lean.yml) from the sources, with a replay through Lean's kernel).
+
+| Statement | Lean name |
+|---|---|
+| there are δ, c > 0 with \|Z_n(z) - T_n(z)\| ≤ 2^(-cn) \|T_n(z)\| for all large n and all complex z with \|z - 1\| ≤ δ | `QGCW.main` |
+| Z_n has no zero there | `QGCW.no_zeros` |
+
+The number δ is not explicit in Lean: the ranges given above rest on the proof by hand. Not in Lean: the actions in two and four dimensions, the exact growth rate, and the statement on orders that are not regular three-layer orders. The definitions are `Z` in `lean/QGCWCubes.lean`, `T` in `lean/QGCWT.lean`, and `orders`, `Nj` in the files `lean/QGCF*.lean`.
+
 ## What a reader should check
 The proof is written out in full, with a table of all constants. One theorem is used without proof: for every η > 0 and large n there are at most 2^(ηn²) graphs with fewer than ηn³ triangles that contain all triangle-free graphs on n points (Balogh, Morris and Samotij; in this form it goes back to Erdős, Frankl and Rödl).
-It is proved in Lean 4 in the repository of the upper bound (`QGCF.weak_container`). The estimates for large n (Sections 5 and 9 of the paper) cannot be tested by computation; they are the part to read with most care.
+It is proved in Lean 4 in the repository of the upper bound (`QGCF.weak_container`). The estimates for large n (Sections 5 and 9 of the paper) cannot be tested by computation. For the link action Lean has checked them; for the actions in two and four dimensions, and for the size of the range, they are the part to read with most care.
 
 ## Programs
 `programs/` contains tests of the exact lemmas on small cases, the numbers for the three-layer sum, and a check of all constants, in Python; see `programs/README.txt`. The proofs do not depend on them.
