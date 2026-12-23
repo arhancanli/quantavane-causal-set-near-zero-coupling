@@ -1,6 +1,6 @@
 # Three-layer orders dominate the causal set path sum near zero coupling
 
-**Arhan Canli** (Quantavane). Preprint, version 2.2, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 2.3, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 In causal set theory spacetime is a finite partial order, and quantum gravity is a sum Z(b) over all of them, weighted by exp(i b S). Here S is the link action (the number of links) or the Benincasa-Dowker-Glaser action in d = 2 or d = 4, scaled so that b is the phase per link. Z(b) runs over all partial orders on n labelled points. U(b) is the same sum over isomorphism classes, in which every causal set is counted once; the labels have no physical meaning.
 Almost all partial orders have three layers and do not look like a spacetime. Do the phases remove them from these sums?
@@ -28,10 +28,10 @@ The phases of N₁, N₂, N₃ may even be replaced by arbitrary numbers of modu
 
 So it does not matter for these results whether labelled orders or isomorphism classes are summed.
 
-Theorem 2 is proved in Lean 4, and Theorem 1 for the link action within 1/100 of 2πℤ. **The rest of Theorem 1 and Theorem 3 are not in Lean.** They are proved by hand, in full, in the paper, and use two known results: the container theorem for triangle-free graphs and the count of partial orders by Kleitman and Rothschild.
+Theorem 2 is proved in Lean 4, and Theorem 1 for b within 1/100 of 2πℤ. **The rest of Theorem 1 and Theorem 3 are not in Lean.** They are proved by hand, in full, in the paper, and use two known results: the container theorem for triangle-free graphs and the count of partial orders by Kleitman and Rothschild.
 
-## New in version 2.2
-For the link action the theorem is proved in Lean 4 for every real b within 1/100 of a multiple of 2π. The theorems and their proofs by hand are those of version 2.1.
+## New in version 2.3
+The proof in Lean 4 for b within 1/100 of a multiple of 2π now covers d = 2, d = 4 and all phases of N₁, N₂, N₃. The theorems and their proofs by hand are those of version 2.1.
 
 ## New in version 2.1
 Theorem 3 on the sum over isomorphism classes is new, and the statements on the growth rate and on the orders that are not regular three-layer orders now hold for this sum too. The results for labelled orders are those of version 2.0.
@@ -63,7 +63,14 @@ Numerically an exceptional element costs about 2^(-0.10 n), and the proof uses 2
 For isomorphism classes, n! U is the sum over all permutations of the sums over the orders that have this permutation as an automorphism, and the identity gives Z. The links between a fixed point and an orbit of moved points are all present or all absent, so each moved point costs about n/4 bits. The proof is repeated for each permutation, with the moved points declared exceptional from the beginning.
 
 ## Checked by Lean (Theorem 2, and a part of Theorem 1)
-For the link action the theorem is proved in Lean 4 for every real b within 1/100 of a multiple of 2π (about 0.57 degrees), with an error 2^(-n/400), for all n ≥ n₀; n₀ is not explicit. The formal proof has the same plan as the proof in the paper, with cruder estimates; it is not a check of the proof for the range 0.12.
+For the link action and for the actions in d = 2 and d = 4 the theorem for labelled orders is proved in Lean 4 for every real b within 1/100 of a multiple of 2π (about 0.57 degrees), for all n ≥ n₀. The error is 2^(-n/700), and 2^(-n/400) for the link action. The phases of N₁, N₂, N₃ may be arbitrary numbers of modulus 1. In d = 4 the range around b = 0 means ℓ ≤ 0.078 ℓ_p, about 0.39 √(ħG); this conversion is not in Lean. n₀ is not explicit. Not in Lean: the range from 1/100 to 0.12; isomorphism classes; the orders that are not regular three-layer orders; actions with five or more terms in an explicit range. The physical coupling b = 4 in d = 2 is not covered by any of the theorems.
+The formal proof has the same plan as the proof in the paper, with cruder estimates; it is not a check of the proof for the range 0.12.
+
+| Statement (K ≤ 4, all unit weights) | Lean name |
+|---|---|
+| \|Z_n - T_n(e^(ib))\| ≤ 2^(-n/700) \|T_n(e^(ib))\| for all n ≥ n₀, all real b within 1/100 of 2πℤ and all w₁, w₂, w₃ of modulus 1 | `IntervalAction.all_weights` |
+| no zeros; the limit of log₂\|Z_n\|/n² | `IntervalAction.all_weights_ne_zero`, `all_weights_limit` |
+| the actions for d = 2 and d = 4 | `IntervalAction.d2_d4`, `d2_limit`, `d4_limit` |
 
 | Statement (link action) | Lean name |
 |---|---|
@@ -71,7 +78,7 @@ For the link action the theorem is proved in Lean 4 for every real b within 1/10
 | log₂\|Z_n(b)\|/n² tends to (1/4) log₂\|1+e^(ib)\| for these b | `LinkPhase.link_action_limit` |
 | Z_n(b) ≠ 0 for these b and n ≥ n₀ | `LinkPhase.link_action_ne_zero` |
 
-The definitions for these three are in `lean/QGCDStatements.lean`, from Mathlib only.
+The definitions are in `lean/QGCEStatements.lean` and `lean/QGCDStatements.lean`, from Mathlib only.
 
 The inequality of Theorem 2, for every action S = Σ_{j<K} c_j N_j, and the growth rate are proved in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms (folder `lean`; [public build](https://github.com/arhancanli/quantavane-causal-set-near-zero-coupling/actions/workflows/lean.yml) from the sources, with a replay through Lean's kernel).
 
@@ -83,10 +90,10 @@ The inequality of Theorem 2, for every action S = Σ_{j<K} c_j N_j, and the grow
 | the size of T_n and of Z(b) up to constants | `QGCW.T_theta`, `QGCW.size_act` |
 | Z_n(z,w) has no zero there | `QGCW.no_zerosK` |
 
-The number n₀ is not explicit in any of the formal theorems; δ and b₀ are not explicit in Theorem 2. Not in Lean: Theorem 1 beyond the link action and beyond 1/100; Theorem 3 and everything else on isomorphism classes; the statement on orders that are not regular three-layer orders. The definitions are `orders`, `Nj` in `lean/QGCausDefs.lean`, `T` in `lean/QGCWT.lean`, and `Zw`, `Zact` in `lean/QGCKThm.lean`.
+The number n₀ is not explicit in any of the formal theorems; δ and b₀ are not explicit in Theorem 2. Not in Lean: Theorem 1 beyond 1/100; Theorem 3 and everything else on isomorphism classes; the statement on orders that are not regular three-layer orders. The definitions are `orders`, `Nj` in `lean/QGCausDefs.lean`, `T` in `lean/QGCWT.lean`, and `Zw`, `Zact` in `lean/QGCKThm.lean`.
 
 ## What a reader should check
-The proofs of Theorems 1 and 3 are the parts to read with most care, because Lean has not checked them; the formal proof for the link action is another proof. Their estimates for large n cannot be tested by computation. All 73 inequalities between the constants of Theorem 1 are listed in a table in the paper and are proved by a program with interval arithmetic; a second program derives the constants in another way. Theorem 3 uses the same constants, one more number and 7 more inequalities, in a second table.
+The proofs of Theorems 1 and 3 are the parts to read with most care, because Lean has not checked them; the formal proof for the range 1/100 is another proof. Their estimates for large n cannot be tested by computation. All 73 inequalities between the constants of Theorem 1 are listed in a table in the paper and are proved by a program with interval arithmetic; a second program derives the constants in another way. Theorem 3 uses the same constants, one more number and 7 more inequalities, in a second table.
 The container theorem says: for every η > 0 and large n there are at most 2^(ηn²) graphs with fewer than ηn³ triangles that contain all triangle-free graphs on n points (Balogh, Morris and Samotij; in this form it goes back to Erdős, Frankl and Rödl). It is proved in Lean 4 in the repository of the upper bound (`QGCF.weak_container`).
 
 ## Programs
