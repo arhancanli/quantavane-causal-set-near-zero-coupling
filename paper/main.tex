@@ -1,0 +1,516 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{prop}[theorem]{Proposition}\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\eps}{\varepsilon}\newcommand{\Pp}{\mathbf P}\newcommand{\cD}{\mathcal D}\newcommand{\Fr}{\mathrm{Fr}}\newcommand{\Ex}{\mathcal E}
+\newcommand{\sm}{\setminus}\newcommand{\Ent}{\mathrm{Ent}}\newcommand{\La}{\Lambda}\newcommand{\Th}{\Theta}\newcommand{\cQ}{\mathcal Q}
+\newcommand{\zl}{\underline\ell}\newcommand{\zh}{\overline\ell}\newcommand{\Au}{A^{\uparrow}}\newcommand{\Ad}{A^{\downarrow}}\newcommand{\Gu}{G^{\uparrow}}\newcommand{\Gd}{G^{\downarrow}}
+\emergencystretch=1.5em
+\title{Three-layer orders dominate\\the causal set path sum near zero coupling}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $Z_n(b)=\sum_Pe^{ibS(P)}$, summed over all partial orders $P$ on $n$ labelled points, where $S$ is the link action or the Benincasa--Dowker--Glaser action in $d=2$ or $d=4$, scaled so that $b$ is the phase per link.
+We prove that there is a neighbourhood of $b=0$ in which, for \emph{every} real $b$, the sum equals the explicit sum over three-layer orders up to a relative error $2^{-cn}$, for all large $n$. So near $b=0$ the limit of $n^{-2}\log_2|Z_n(b)|$ exists and is $\frac14\log_2|1+e^{ib}|$, and there are no exceptional couplings; an earlier paper left a small set of them open.
+The sum over all orders that are not regular three-layer orders is at most $2^{-cn}|Z_n(b)|$ in modulus, and $Z_n$, as a function of a complex weight per link, has no zero near $1$.
+
+This is an existence theorem. The neighbourhood that the proof gives is extremely small: $|b|\le3\cdot10^{-28}$ for the link action, and in $d=4$, where $b=\frac4{\sqrt6}(\ell/\ell_p)^2$, discreteness lengths $\ell$ below about $3\cdot10^{-15}$ Planck lengths (and equally small neighbourhoods of the points $b\in2\pi\mathbb Z$, where the phases repeat).
+The theorem says nothing about couplings of physical interest: apart from these tiny neighbourhoods nothing is proved for $b$ of order one, for $\ell$ near the Planck length, or for the couplings at which layered orders are known to be suppressed. In the range that is covered, the sum is large, not small, and orders that look like a spacetime do not dominate it. The proof is written out in full. It has not been peer reviewed and is not yet formalised.
+\end{abstract}
+
+\section{Result and scope}
+In causal set theory a spacetime is replaced by a finite partial order, and quantum gravity by a sum over all of them. $N_j(P)$ is the number of pairs $x<y$ in the partial order $P$ with exactly $j$ elements strictly between them; the pairs counted by $N_0$ are the \emph{links}. Let
+\[S(P)=\sum_{0\le j<K}c_jN_j(P),\qquad Z_n(b)=\sum_{P\in\Omega_n}e^{ibS(P)},\]
+with $K\ge1$ and real $c_j$, where $\Omega_n$ is the set of all partial orders on $[n]=\{1,\dots,n\}$ (labelled orders). The \emph{link action} is $S=N_0$. The Benincasa--Dowker--Glaser action \cite{BD,DG} is, up to its sign, a positive factor that is absorbed in $b$, and a term that depends on $n$ only, of this form with $(c_j)=(1,-2,1)$ in $d=2$ and $(1,-9,16,-8)$ in $d=4$. All logarithms are to base 2 unless written $\ln$.
+
+\subsection*{What was known, and the question}
+Kleitman and Rothschild \cite{KR} proved that almost all partial orders on $n$ points have three layers, with about $\frac n4$, $\frac n2$, $\frac n4$ elements, and that $|\Omega_n|=2^{n^2/4+o(n^2)}$. Such orders do not look like a spacetime. A central question for the path sum is therefore whether the phases remove them.
+Loomis and Carlip \cite{LC} computed the sum over two-layer orders to leading order. It is large at weak coupling and small in a window of larger couplings, which in $d=4$ begins at $\ell=1.136\,\ell_p$ (value corrected in \cite{CCS2}). Mathur, Singh and Surya \cite{MSS} studied the link action and found a class of orders that no coupling suppresses.
+Carlip, Carlip and Surya \cite{CCS1,CCS2} treated typical layered orders with the full action; see also \cite{C}.
+
+All these results concern parts of the sum. For the whole sum we know of two results. In \cite{CanA} it is shown that $|Z_n(b)|\le2^{-cn^2}|\Omega_n|$ for large $n$ if $bc_0\notin2\pi\mathbb Z$. In \cite{CanB} it is shown that $|Z_n(b)|\ge2^{(1/4-\eta)n^2}$ for most small $b$, outside an exceptional set of small measure which may depend on $n$; and that for the link action $n^{-2}\log|Z_n(b)|$ is close to $\frac14\log|1+e^{ib}|$ in the mean over small $b$. This left open whether the limit exists at a single small $b\ne0$ and has this value, whether exceptional couplings really occur near $0$, what the law is for $d=2$ and $d=4$, and which orders give the main part of the sum.
+The present paper answers these questions in some neighbourhood of $b=0$.
+
+\subsection*{The theorem}
+For complex $z$ and complex numbers $w_1,\dots,w_{K-1}$ of modulus 1 put
+\begin{equation}\label{ZT}Z_n(z,w)=\sum_{P\in\Omega_n}z^{N_0(P)}\prod_{1\le j<K}w_j^{N_j(P)},\qquad T_n(z)=\sum_{m=0}^n\binom nm2^{n-m}(1+z)^{m(n-m)}.\end{equation}
+$T_n(z)$ is the sum over three-layer orders: choose $m$ elements for the middle layer, put each other element into the bottom or the top layer, and let each of the $m(n-m)$ pairs of elements in neighbouring layers be a link (weight $z$) or not (weight $1$). An order is counted once for each such choice of layers, and the factors $w_j^{N_j}$ are left out. By the theorem and Corollary~\ref{three} neither matters.
+
+\begin{theorem}\label{main} For every $K\ge1$ there are $\delta>0$ and $n_0$ such that, with an absolute constant $c>0$, for all $n\ge n_0$, all complex $z$ with $|z-1|\le\delta$ and all $w_j$ with $|w_j|=1$, $|w_j-1|\le\delta$,
+\[|Z_n(z,w)-T_n(z)|\le2^{-cn}\,|T_n(z)| .\]
+Moreover $|T_n(z)|=\Theta(1)\,n^{-1/2}\,2^{3n/2}\,|1+z|^{\lfloor n^2/4\rfloor}$, uniformly for $|z-1|\le\delta$.\end{theorem}
+
+\noindent\textbf{The size of the range.} The theorem shows that \emph{some} neighbourhood of zero coupling exists in which three-layer orders dominate. The proof gives only an extremely small one. With the constants of Section~\ref{conv}, $\delta=5\cdot10^{-57}$ is admissible for $K\le4$, which includes the link action, $d=2$ and $d=4$. If $|z|=1$, as for real couplings, the same proof allows $|z-1|\le3\cdot10^{-28}$ and $|w_j-1|\le3\cdot10^{-28}$, because then the loss is quadratic in $|z-1|$ (Section~\ref{conv}). The bottleneck is a chain of constants (table in Section~\ref{conv}), each much smaller than the one before.
+We made no attempt to improve this number, and we do not believe that it is close to the truth (see Section~\ref{open}). The proof gives $c=10^{-5}$. No value of $n_0$ is computed; it would be astronomically large.
+
+\begin{cor}\label{expo} Let $c_0,\dots,c_{K-1}$ be real. There is $b_0>0$, depending on the $c_j$, such that for \emph{every} real $b$ with $|b|\le b_0$
+\[\log|Z_n(b)|=\Bigl\lfloor\frac{n^2}4\Bigr\rfloor\log\bigl|2\cos\tfrac{bc_0}2\bigr|+\frac32n-\frac12\log n+O(1),\]
+uniformly in $b$. So the limit
+\[h(b)=\lim_{n\to\infty}\frac{\log|Z_n(b)|}{n^2}=\frac14\log|1+e^{ibc_0}|=\frac14+\frac14\log\bigl|\cos\tfrac{bc_0}2\bigr|\]
+exists. If all $c_j$ are integers, both statements hold for every $b$ at distance at most $b_0$ from $2\pi\mathbb Z$. Moreover for each $\eta>0$ there is $\varphi>0$ such that $|Z_n(b)|\ge2^{(1/4-\eta)n^2}$ for \emph{all} $|b|\le\varphi$ and all large $n$. So the exceptional set in \cite[Thm.~1(b)]{CanB} can be taken empty for such $\varphi$ and all large $n$.\end{cor}
+For $K\le4$ one may take $b_0=3\cdot10^{-28}/\max_j|c_j|$. This is $3\cdot10^{-28}$ for the link action, $1.5\cdot10^{-28}$ in $d=2$ and $1.875\cdot10^{-29}$ in $d=4$.
+
+\begin{cor}\label{zeros} $Z_n(z,w)$ has no zero with $|z-1|\le\delta$, $|w_j|=1$, $|w_j-1|\le\delta$, for $n\ge n_0$. For the link action the hypothesis of the conditional Proposition 16 of \cite{CanB}, $|Z_n(z)|\le|1+z|^{n^2/4}2^{o(n^2)}$, holds for $|z-1|<\delta$, and there $n^{-2}\log|Z_n(z)|\to\frac14\log|1+z|$ at every point.\end{cor}
+
+Call $P$ a \emph{regular three-layer order} if $[n]$ has an ordered partition into three layers, some of which may be empty, such that every link goes from a layer to the next one, and every element belongs to at least $n/100$ links. So regular orders with two layers are included.
+
+\begin{cor}\label{three} In the range of Corollary~\ref{expo} the sum of $e^{ibS(P)}$ over all $P\in\Omega_n$ that are \emph{not} regular three-layer orders is at most $2^{-c'n}|Z_n(b)|$ in modulus, for large $n$, with an absolute constant $c'>0$.\end{cor}
+This is a statement about cancellation. If $bc_0\notin2\pi\mathbb Z$, the \emph{number} of orders that are not regular three-layer orders is larger than $|Z_n(b)|$ by a factor $2^{c''n^2}$, $c''=c''(b)>0$, for $n$ large in terms of $b$: already the orders in which the point $n$ is isolated are $|\Omega_{n-1}|\ge2^{\lfloor(n-1)^2/4\rfloor}$ many, and $|1+e^{ibc_0}|<2$. For $bc_0\in2\pi\mathbb Z$ this is false.
+
+\subsection*{What it means}
+In $d=4$ the action is $\frac1\hbar S_{\rm BDG}=\frac4{\sqrt6}\frac{\ell^2}{\ell_p^2}(n-N_0+9N_1-16N_2+8N_3)$ (\cite{BD}, \cite[(41)]{DG}, \cite[(3.1)]{CCS1}), with the discreteness length $\ell$ and $\ell_p^2=8\pi\hbar G$. So $|b|=\frac4{\sqrt6}(\ell/\ell_p)^2$, and $|b|\le1.875\cdot10^{-29}$ means $\ell\le3.38\cdot10^{-15}\,\ell_p$. No physical meaning is claimed for such lengths. The result is one about the mathematical structure of the sum near its trivial point $b=0$:
+
+(1) The sum is large there. Its exponent is $\frac14-\frac{b^2c_0^2}{32\ln2}+O(b^4)$, against $\frac14$ for the number of orders, and this holds for each $b$ in the range, not only for most.
+
+(2) The main part of the sum comes from regular three-layer orders. All other orders together contribute an exponentially small fraction, although for $c_0\ne0$, $0<|b|\le b_0$ and $n$ large in terms of $b$ there are far more than $|Z_n(b)|$ of them.
+
+(3) No class of $2^{o(n^2)}$ orders can dominate the sum, for any single $b$ in the range. This applies to the orders realised by $n$ points of Minkowski space of a fixed dimension, of which there are $2^{O(n\log n)}$ \cite[Prop.~4]{CanB}. So in this range the phases do not make orders that look like a spacetime dominate.
+
+\subsection*{What it does not mean}
+(1) Apart from the neighbourhoods of size $b_0$ of the points of $2\pi\mathbb Z$, nothing is proved for $b$ of order one, for $\ell$ near $\ell_p$, or for the couplings at which layered orders are suppressed (in $d=4$ for $b\in(2.108,4.175)$ modulo $2\pi$; the first such window is $1.136<\ell/\ell_p<1.599$). In $d=2$ the physical coupling is a fixed number, $b=4$, which is not covered. For couplings such as $b=10^{-2}$ the only results on the whole sum are still those of \cite{CanA} and \cite{CanB}.
+
+(2) Not covered are the smeared actions (where $c_j\ne0$ for infinitely many $j$), naturally labelled orders, and isomorphism classes of orders (unlabelled causal sets).
+
+(3) The limit is $n\to\infty$ at fixed $b$. This is not a continuum limit.
+
+(4) The theorem is not visible for $n$ within reach of exact computation, not even at $b=0$. From the exact numbers of orders \cite{BM,OEIS} one finds
+\begin{center}\begin{tabular}{r|rrrrrrrr}
+$n$&4&6&8&10&12&14&16&18\\\hline
+$|\Omega_n|/T_n(1)$&0.30&0.79&2.79&11.3&46.0&177&602&1744
+\end{tabular}\end{center}
+The ratio tends to $1$, but at $n=18$ it still grows; the factor from $n-2$ to $n$ falls from $4.1$ at $n=12$ to $2.9$ at $n=18$. At $z=e^{0.4i}$ the ratio $|Z_n/T_n|$ for the link action is $1.66,3.34,6.96,14.8,31.6$ for $n=7,\dots,11$. So these numbers neither support nor contradict the theorem. A rough count of the most frequent defects at $z=1$ (one additional link inside a layer or from the bottom to the top layer, allowed only if its ends have no common neighbour) gives a relative size of about $\frac7{16}n^2(\frac34)^{n/2}$, which falls below $1$ only near $n=50$. For naturally labelled orders and $b=0$ the simulations of Henson, Rideout, Sorkin and Surya \cite{HRSS} show the approach to three layers from about $n=40$ on, and not completed at $n=85$.
+
+\subsection*{The case $z=1$}
+For $z=w_j=1$ the theorem says $|\Omega_n|=(1+O(2^{-cn}))\,T_n(1)$. This is the theorem of Kleitman and Rothschild with another error term. In the form printed in \cite[p.~91]{Pro} their theorem is
+\[|\Omega_n|=\Bigl(1+O\bigl(\tfrac1n\bigr)\Bigr)\sum_{i=1}^n\sum_{j=1}^{n-i}\binom ni\binom{n-i}j(2^i-1)^j(2^j-1)^{n-i-j}.\]
+The double sum is close to $T_n(1)$: the ratio $T_n(1)/(\text{double sum})$ is $1+0.050$, $1+3.5\cdot10^{-4}$, $1+1.7\cdot10^{-6}$ for $n=40,80,120$. Also $T_n(1)=(1+o(1))\,2^{1/4}\sqrt{\frac2\pi}\,\vartheta_n\,n^{-1/2}\,2^{n^2/4+3n/2}$ with $\vartheta_n=\sum_{k\in\mathbb Z}2^{-(k+1/2)^2}$ for even and $\sum_{k\in\mathbb Z}2^{-k^2}$ for odd $n$. The exact values at $n=1000$ and $1001$ agree with this form.
+
+A shorter proof of the theorem of Kleitman and Rothschild is due to Brightwell, Pr\"omel and Steger \cite{BPS}. We could not open that paper, and we do not know whether the exponentially small error term at $z=1$ is new. We do not claim that it is. Pr\"omel, Steger and Taraz \cite{PST} study orders with a given proportion of comparable pairs, a model proposed by Dhar \cite{Dhar}; we know their paper only through the summary in \cite{GK}. There the weight counts all relations, not only links, and is positive. We found no earlier statement for complex weights per link, or for the whole path sum at a single coupling $b\notin2\pi\mathbb Z$ beyond \cite{CanA}.
+
+\section{Idea of the proof}\label{idea}
+At $z=1$ the theorem is a statement about counting: orders with an exceptional element are fewer by a factor $2^{-cn}$ for each such element. For complex $z$ one may not take absolute values of the whole sum. There are about $n^2/4$ free links, each contributes $|1+z|$ to the main term and $1+|z|$ to the sum of absolute values, and the loss is $2^{O(\delta)n^2}$.
+But one may take absolute values for the links at $k$ exceptional elements: this loses only $2^{O(\delta)kn}$, while the gain is $2^{-c_1kn}$ with $c_1$ independent of $\delta$. So it is enough to write the full sum \emph{exactly} as a signed sum over sets of exceptional elements, such that all links between the other elements remain free bits. This is done in three steps.
+
+\emph{Cubes} (Section~\ref{struct}). If the links at the exceptional elements are given and the other elements have levels, then the possible sets of remaining links are exactly the subsets of a fixed set of pairs.
+
+\emph{An exact expansion} (Section~\ref{expansion}). The word ``exceptional'' is defined by the notion of a \emph{core}: a large set of elements with levels, in which all links go from one level to the next. All orders but quadratically few have a core, and its levels are unique. Inclusion and exclusion over the complements of cores gives an identity in which no choice is made.
+
+\emph{Short intervals} (Section~\ref{short}). In $d=2$ and $d=4$ the action also counts pairs with $1$, $2$ or $3$ elements between them. For most pairs the number of elements between is $0$ or large; the exceptions are again tied to few elements.
+
+Four consecutive levels are allowed, not only three. The reason is that a single element below the bottom layer is not exceptional when the top layer is empty.
+
+\section{Conventions and constants}\label{conv}
+A partial order is given by its \emph{Hasse diagram}, the directed graph of its links $x\to y$, $x<y$. Let $\cD_n$ be the set of Hasse diagrams on $[n]$. A directed graph is in $\cD_n$ if and only if it has no closed directed walk and no edge $(p,q)$ has a \emph{bypass}, that is a directed walk from $p$ to $q$ of length at least $2$. In an acyclic graph every directed walk is a path. The map from $P$ to its diagram is a bijection $\Omega_n\to\cD_n$, and $x<y$ if and only if there is a path from $x$ to $y$. Two properties are used all the time: $\cD_n$ is closed under deleting edges, and a Hasse diagram has no triangle (as an undirected graph), so $|H|\le n^2/4$ for $H\in\cD_n$.
+
+For $H\in\cD_n$ let $\omega(H)=\prod_{1\le j<K}w_j^{N_j}$, so $|\omega(H)|=1$ and
+\[Z_n=Z_n(z,w)=\sum_{H\in\cD_n}z^{|H|}\omega(H).\]
+\emph{Neighbours} of $u$ in an edge set are the other ends of the edges at $u$, in both directions. For an edge set $J$ and a set $V$ let $J_V$ be the set of edges of $J$ with at least one end in $V$, and $J[W]$ the set of edges with both ends in $W$. We write $x\leadsto_Jy$ if there is a directed walk of length at least $1$ from $x$ to $y$ in $J$, and $x\le_Jy$ if $x=y$ or $x\leadsto_Jy$.
+
+Put $\lambda=|z|$, $r=1+\lambda$, $q=|1+z|$. For $|z-1|\le\delta$ we have $q\le r$, both are in $[2-\delta,2+\delta]$, and $\log(r/q)\le3\delta$.
+
+$\Ent(x)$ is the binary entropy. For $0\le x\le\frac12$ we use $\sum_{j\le xm}\binom mj\le2^{\Ent(x)m}$, so that $\Pp(\mathrm{Bin}(m,\frac12)\le xm)\le2^{-(1-\Ent(x))m}$.
+
+\medskip\noindent\textbf{Constants.} They are chosen in the order of the table, each small in terms of the earlier ones. The third column contains what is required of each constant; the values in the second column satisfy it. (A program checks this, and all inequalities between the constants that are used below.)
+\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{lll}
+constant&value&required\\\hline
+$a$&$10^{-2}$&$\Ent(a)\le0.081$, $\ \Ent(1.1a)\le0.1$, $\ \Ent(2a)+2a\le0.162$\\
+$\zeta$&$2.5\cdot10^{-7}$&$\zeta\le\frac a8$, $\ \Ent(8\zeta)+10\zeta\le\frac a{220}$\\
+$\xi$&$10^{-7}$&$\xi<\zeta$\\
+$\eta_3$&$10^{-15}$&$\eta_3\le\frac{\xi^2}{10}$, $\ \eta_3\le\frac{\zeta^2}{60}$\\
+$\eta_2$&$2\cdot10^{-19}$&$\eta_2\le\frac{a\eta_3}{50}$\\
+$\eta_1$&$5\cdot10^{-21}$&$\eta_1\le\frac{\eta_2}{40}$\\
+$\eta_0$&$10^{-25}$&$\eta_0\le\frac{a\eta_1}{500}$, $\ \Ent(\eta_0)\le\frac a4$\\
+$\kappa$&$2.5\cdot10^{-27}$&$\kappa\le\frac{\eta_0}{40}$\\
+$\tau$&$3.125\cdot10^{-56}$&$\tau\le\frac{\kappa^2}{200}$\\
+$\eta$&$3.125\cdot10^{-58}$&$\eta\le\frac\tau{100}$\\
+$\delta$&$5\cdot10^{-57}$ if $K\le4$&$\delta\le0.24\tau$, $\ C_K\delta\le10^{-16}$
+\end{tabular}\end{center}
+Here $C_K=\max_{t\ge0}\,(t+1)^{2K}\,2^{K^2}(1.01)^{K^2}\,1.99^{-t}$, which is less than $710$, $1.3\cdot10^6$ and $1.8\cdot10^{10}$ for $K=2,3,4$ (it occurs in Lemma~\ref{absblock}; for $K=1$ put $C_1=0$). Finally $n$ is large in terms of all these constants and $K$. None of the choices depends on $z$ or $w$.
+
+A quantity that depends on $n$ is \emph{quadratically small} if it is at most $2^{(1/4-\gamma)n^2}$ for all large $n$, where $\gamma=0.24\tau=7.5\cdot10^{-57}$. A set of diagrams is \emph{few} if its number is quadratically small, also after multiplication by $2^{O(n\log n)}$. In all cases below except one (in Lemma~\ref{exc}) the exponent is smaller than $\frac14$ by much more than $\gamma$; so this factor does no harm. In the exceptional case it will be taken into account.
+By Lemma~\ref{Tn}, which does not depend on what comes before it, $|T_n(z)|\ge(2-\delta)^{n^2/4-1}\ge2^{(1/4-0.2\delta)n^2-2}$, and
+$|z^{|H|}\omega(H)|\le(1+\delta)^{n^2/4}\le2^{0.4\delta n^2}$. So the sum of $|z^{|H|}\omega(H)|$ over a few diagrams, even multiplied by $2^{O(n\log n)}$, is at most $2^{-\gamma n^2/4}|T_n(z)|$ for large $n$, since $0.6\delta\le0.6\gamma$. It may be neglected. Apart from (A6), where the loss is compared with $\xi^2n^2$, this is the only place where a loss of the form $2^{O(\delta)n^2}$ is accepted, and it is the reason why $\delta$ has to be so small.
+
+\emph{Real couplings.} If $|z|=1$, $z=e^{i\theta}$, then $|z^{|H|}\omega(H)|=1$. For small $\theta$ we have $\log|1+z|=1+\log\cos\frac\theta2\ge1-0.2\,\theta^2$, hence $|T_n(z)|\ge2^{(1/4-0.05\,\theta^2)n^2-2}$ for large $n$. So the sum of $|z^{|H|}\omega(H)|$ over a few diagrams is at most $2^{-\gamma n^2/4}|T_n(z)|$ as soon as $0.05\,\theta^2\le0.6\gamma$. The condition $\delta\le0.24\tau$ is used nowhere else.
+Therefore for $|z|=1$ it may be replaced by $|\theta|\le3\cdot10^{-28}$ and $|w_j-1|\le3\cdot10^{-28}$: then $0.05\,\theta^2\le4.5\cdot10^{-57}=0.6\gamma$, and the other conditions on $\delta$, among them $C_K\delta\le10^{-16}$ for $K\le4$, hold with $3\cdot10^{-28}$ in place of $\delta$.
+
+\medskip\noindent\textbf{Level maps.} A \emph{level map} on $W\subset[n]$ is a map $s:W\to\mathbb Z$ whose image is contained in four consecutive integers. Level maps that differ by a constant are identified; there are at most $4^{|W|}$ classes. A pair $(u,v)\in W^2$ with $s(v)=s(u)+1$ is called \emph{standard}, and $E_s$ is the set of standard pairs. $W_i$ is the set of elements of level $i$. The union $P$ of the even levels and the union $Q$ of the odd levels are the two \emph{sides}. If the levels lie in $\{m,\dots,m+3\}$, then
+\begin{equation}\label{Es}|E_s|=|P||Q|-|W_m||W_{m+3}|\le\tfrac14n^2,\end{equation}
+because two elements on different sides have levels that differ by $1$, and then exactly one of the two directed pairs is standard, or by $3$, and then none is. If all edges at $u$ in some set are standard, its neighbours there are on the other side, in the levels $s(u)\pm1$.
+
+\medskip\noindent\textbf{Conflicts.} Let $J$ be a set of edges and $s$ a level map on $W$. A \emph{conflict in $W$ with respect to $J$} is a pair of distinct $x,y\in W$ of one of the types
+\begin{itemize}\itemsep0pt
+\item[(I)] $x\leadsto_Jy$ and $s(x)\ge s(y)$;
+\item[(II)] $s(y)\ge s(x)+2$, and there is an edge $(p,q)\in J$ with $p\le_Jx$ and $y\le_Jq$.
+\end{itemize}
+
+\noindent\textbf{Cores.} A \emph{core} of $H\in\cD_n$ is a pair $(s,W)$, $s$ a level map on $W\subset[n]$, such that with $V=[n]\sm W$
+\begin{itemize}\itemsep0pt
+\item[(K1)] $|V|\le\eta_0n$;
+\item[(K2)] every edge of $H$ inside $W$ is standard;
+\item[(K3)] every $u\in W$ has at least $an$ neighbours in $H$ that lie in $W$;
+\item[(K4)] there is no conflict in $W$ with respect to $H_V$.
+\end{itemize}
+
+\medskip\noindent\textbf{A remark on maps.} Let $f$ be a map from a finite set $I_0$ to some set, with $f(x)\ne x$ for all $x$. Then there is $I\subset I_0$ with $|I|\ge|I_0|/3$ and $f(x)\notin I$ for all $x\in I$. Indeed, in the graph on $I_0$ with the edges $\{x,f(x)\}$, any $t$ vertices span at most $t$ edges, so one of them has degree at most $2$ among them. So the graph can be coloured with three colours, and $I$ is the largest colour class.
+
+\section{Two structural lemmas}\label{struct}
+These hold for all $n$ and contain no estimate.
+
+\begin{lemma}\label{levels} Let $H\in\cD_n$, let $s$ be a level map on $W$, $V=[n]\sm W$, and suppose \textup{(K2)} and \textup{(K4)}. Along any directed walk of $H$ the levels of the visited elements of $W$ increase strictly. If $X\supset V$, there is no conflict in $[n]\sm X$ with respect to $H_X$.\end{lemma}
+\begin{proof} Consider two consecutive visits $u$, $v$ of a walk to $W$. Either the walk uses the edge $(u,v)$, which is standard, so $s(v)=s(u)+1$. Or the walk goes from $u$ to $v$ with all elements between in $V$, and there is at least one; then all its edges are in $H_V$ and $u\leadsto_{H_V}v$. Here $u\ne v$ as $H$ is acyclic, and $s(u)<s(v)$ because there is no conflict (I). This is the first statement, and it excludes a conflict (I) in $[n]\sm X$ with respect to $H_X\subset H$.
+
+Suppose there is a conflict (II): $x,y\notin X$, $s(y)\ge s(x)+2$, $(p,q)\in H_X$, $p\le x$, $y\le q$ along walks in $H_X$. If $p,q\in W$, then $s(p)\le s(x)$ and $s(y)\le s(q)$ by the first statement, so $s(q)\ge s(p)+2$, but $(p,q)$ is standard, a contradiction. Otherwise $(p,q)\in H_V$. Let $x'$ be the first element of $W$ on the walk from $p$ to $x$ and $y'$ the last element of $W$ on the walk from $y$ to $q$. The parts from $p$ to $x'$ and from $y'$ to $q$ have all other elements in $V$, so they are walks in $H_V$ or have length $0$. By the first statement $s(x')\le s(x)$ and $s(y')\ge s(y)$, so $s(y')\ge s(x')+2$. This is a conflict (II) in $W$ with respect to $H_V$, a contradiction.\end{proof}
+
+\begin{lemma}[cubes]\label{cubes} Let $J\in\cD_n$, let every edge of $J$ have an end in the set $X$, and let $s$ be a level map on $W=[n]\sm X$ without conflict with respect to $J$. Put
+\[\Fr(J,s)=\{(u,v)\in E_s:\ \text{not }u\leadsto_Jv,\text{ and there is no }(p,q)\in J\text{ with }p\le_Ju,\ v\le_Jq\}.\]
+For $S\subset E_s$ we have $J\cup S\in\cD_n$ if and only if $S\subset\Fr(J,s)$. Also, along any walk in $J\cup S$ the levels of the visited elements of $W$ increase strictly.\end{lemma}
+\begin{proof} \emph{Levels.} Two consecutive visits $u,v$ to $W$ are joined by an edge of $S$, which raises the level by $1$, or by a walk in $J$ from $u$ to $v$. In the second case $u\ne v$ since $J$ is acyclic, and $s(u)<s(v)$ as there is no conflict (I).
+
+\emph{Only if.} Let $J\cup S\in\cD_n$ and $(u,v)\in S$. If $u\leadsto_Jv$, the walk in $J$ is not the single edge $(u,v)$, since that edge has no end in $X$. So it is a bypass of $(u,v)$, a contradiction. If $(p,q)\in J$, $p\le_Ju$ and $v\le_Jq$, then $p\le_Ju\to v\le_Jq$ is a walk from $p$ to $q$ that contains the edge $(u,v)\ne(p,q)$, so it is a bypass of $(p,q)$, a contradiction.
+
+\emph{If.} Let $S\subset\Fr(J,s)$. A closed walk in $J\cup S$ cannot visit $W$, since the level would have to increase strictly along the walk and return to its value (if there is one visit only, the closed walk is a closed walk in $J$). So it lies in $J$, which is impossible. Let $\pi$ be a bypass of an edge $(p,q)$ of $J\cup S$.
+
+If $(p,q)\in S$, then $s(q)=s(p)+1$, so $\pi$ has no visit to $W$ between $p$ and $q$. Hence $\pi$ is a walk in $J$ and $p\leadsto_Jq$, excluded by the definition of $\Fr(J,s)$.
+
+If $(p,q)\in J$, then $\pi$ contains an edge of $S$, because $J\in\cD_n$. Let $u$ be the beginning of the first and $v$ the end of the last edge of $S$ on $\pi$. Then $p\le_Ju$ and $v\le_Jq$. If $\pi$ has only one edge of $S$, it is $(u,v)$, and this is excluded by the definition of $\Fr(J,s)$. If there are more, then $s(v)\ge s(u)+2$, and $u,v$ is a conflict (II) with respect to $J$, a contradiction.\end{proof}
+
+\section{Few diagrams are exceptional}\label{excsec}
+Let $\Ex$ be the set of the $H\in\cD_n$ which have no core, or which have two cores $(s,W)$, $(s',W')$ such that $s-s'$ is not constant on $W\cap W'$. We use one theorem that is not proved here.
+
+\begin{theorem}[containers for triangle-free graphs]\label{EFR} For each $\eta>0$ and all $n\ge n(\eta)$ there are at most $2^{\eta n^2}$ graphs on $[n]$, each with fewer than $\eta n^3$ triangles, such that every triangle-free graph on $[n]$ is contained in one of them.\end{theorem}
+This follows from Theorem 2.1 of Balogh, Morris and Samotij \cite{BMS}: for each $\eta>0$ there is $C>0$ such that for each $n$ there are at most $n^{Cn^{3/2}}$ graphs with the stated property. In the weaker form given here it goes back to Erd\H os, Frankl and R\"odl \cite{EFR}. Their method, Szemer\'edi's regularity lemma, gives a family of $2^{o(n^2)}$ graphs with $o(n^3)$ triangles such that every triangle-free graph is contained in one of them up to $o(n^2)$ edges; adding these edges to the graphs of the family gives the statement. The statement is proved in Lean~4 in the files of \cite{CanA} (name \texttt{QGCF.weak\_container}).
+
+\begin{lemma}[stability]\label{stab} A graph with $n$ vertices, $m\ge1$ edges and $t$ triangles has a vertex partition $A\cup B$ with at most $\frac{n^2}4-m+\frac{3tn}m$ edges inside the parts.\end{lemma}
+\begin{proof}[Proof, as in \cite{CanA}] Write $e(\cdot)$ for the number of edges inside a set, $N(x)$ for the neighbours of $x$, $d(x)=|N(x)|$ and $N'(x)$ for the set of all vertices not in $N(x)$. Let $a(x)=e(N(x))+e(N'(x))$. As $\sum_{v\in N'(x)}d(v)=2e(N'(x))+e(N(x),N'(x))$ and $m=a(x)+e(N(x),N'(x))$, we have $a(x)=\sum_{v\in N'(x)}d(v)-m+2e(N(x))$. Choose $x$ with probability $\frac{d(x)}{2m}$.
+With $w=\sum d(x)d(v)$, over ordered pairs $(x,v)$ that are edges, the mean of the first sum is $\frac{4m^2-w}{2m}$. By H\"older's inequality $2m=\sum_{(x,v)}(d(x)d(v))^{1/3}d(x)^{-1/3}d(v)^{-1/3}\le w^{1/3}n^{2/3}$, so $w\ge\frac{8m^3}{n^2}$, and the mean is at most $2m-\frac{4m^2}{n^2}\le\frac{n^2}4$. Finally $\sum_x\frac{d(x)}{2m}2e(N(x))\le\frac nm\sum_xe(N(x))=\frac{3tn}m$. So some $x$ gives the partition $N(x)\cup N'(x)$ as claimed.\end{proof}
+
+\begin{lemma}\label{exc} $\Ex$ is few.\end{lemma}
+\begin{proof}[Proof for diagrams with two different cores] Let $(s,W),(s',W')$ be cores of $H$ and $U=W\cap W'$, so $|[n]\sm U|\le2\eta_0n$. An edge of $H$ inside $U$ is standard for both, so $s-s'$ is constant on each connected component of $H[U]$. If $s-s'$ is not constant on $U$, there are two components $C,C'$. By (K3) each $u\in C$ has at least $(a-\eta_0)n$ neighbours in $U$, which lie in $C$ and on the other side with respect to $s$, and each of these has as many neighbours, in $C$ and on the side of $u$. So $C$ has at least $(a-\eta_0)n$ elements in each of the two sides $P,Q$ of $U$, and so has $C'$.
+No edge of $H$ joins $C\cap P$ to $C'\cap Q$, or $C'\cap P$ to $C\cap Q$. So $H[U]$ is a subset of a set of at most $\frac{n^2}4-2(a-\eta_0)^2n^2$ standard pairs, which is determined by $U$, $s$ on $U$, $C$, $C'$. There are $2^{O(n)}$ choices of these, and at most $3^{2\eta_0n^2}$ choices of the edges with an end outside $U$. As $3.2\eta_0\le\frac12a^2$ and $2(a-\eta_0)^2\ge\frac32a^2$, the number of such $H$ is at most $2^{(1/4-a^2)n^2+O(n)}$.\end{proof}
+\begin{proof}[Proof for diagrams without core] For each $H\in\cD_n$ choose a linear order $\pi$ of $[n]$ along which all edges of $H$ go up, and a graph $G$ from Theorem~\ref{EFR}, for the $\eta$ of the table, that contains $H$ as an undirected graph. There are at most $n!\,2^{\eta n^2}$ pairs $(\pi,G)$. With $\pi$, a subset of $G$ is a directed graph, so $H$ is a subset of $G$. Let $m$ be the number of edges of $G$.
+
+If $m\le(\frac14-\frac\tau4)n^2$, there are at most $2^m$ diagrams $H$ for this pair, altogether at most $2^{(1/4-\tau/4+\eta)n^2+O(n\log n)}$. Here $\frac\tau4-\eta\ge0.24\tau=\gamma$. (The family of Theorem~\ref{EFR} for $\eta/2$ has the same properties, and with it the exponent is smaller by $\frac\eta2n^2$. So the terms $O(n\log n)$ do no harm.)
+
+Let $m>(\frac14-\frac\tau4)n^2\ge\frac{n^2}5$. By Lemma~\ref{stab} there is a partition $[n]=A\cup B$, chosen once for each $G$, with at most $\frac{n^2}4-m+15\eta n^2\le\frac\tau2n^2$ edges of $G$ inside the parts. As this number is not negative, $m\le(\frac14+\frac\tau2)n^2$. Also $|A||B|\ge m-\frac\tau2n^2\ge(\frac14-\tau)n^2$, so $|A|,|B|\ge0.49n$, and at most $\frac{n^2}4-(m-\frac\tau2n^2)\le\tau n^2$ pairs of $A\times B$ are \emph{missing}, that is not in $G$.
+
+Now let $H$ be a uniformly random subset of $G$, directed by $\pi$: each edge of $G$ is in $H$ with probability $\frac12$, independently. We show
+\begin{equation}\label{prob}\Pp(H\in\cD_n\text{ and }H\text{ has no core})\le2^{-0.03\kappa^2n^2}.\end{equation}
+Then the number of $H\in\cD_n$ without core for this pair is at most $2^{(1/4+\tau/2-0.03\kappa^2)n^2}$. Since $\frac\tau2+\eta\le0.51\tau\le0.003\kappa^2$, the lemma follows. Note the order of the choices: the bound in (\ref{prob}) depends on $\kappa$ and $\eta_0$, and $\tau$ is chosen after them. In (i) to (iv) neighbours are neighbours in $H$ unless $G$ is mentioned.
+
+(i) Let $k=\lceil\kappa n\rceil$, so $\tau n^2\le k^2/100$. Suppose there are $X_1,X_2,X_3,X_4$, each with $k$ elements, all of $X_i$ before all of $X_{i+1}$ in $\pi$, with $X_1,X_3$ in one part and $X_2,X_4$ in the other. We claim $\Pp(H\in\cD_n)\le2^{-0.04k^2}$ for large $n$.
+
+For $(i,j)\in\{(1,2),(2,3),(3,4),(1,4)\}$ consider sets $X'\subset X_i$, $X''\subset X_j$ of size $\lceil k/4\rceil$. At least $\frac{k^2}{16}-\frac{k^2}{100}\ge\frac{k^2}{20}$ pairs of $X'\times X''$ are in $G$. So, except with probability $4\cdot2^{2k}2^{-k^2/20}$, there is an edge of $H$ between any two such sets, for all four $(i,j)$.
+At most $k/10$ elements of $X_1$ have more than $k/10$ missing pairs to $X_2$. Each other element has at least $0.9k$ neighbours in $G$ that lie in $X_2$, and has fewer than $k/4$ neighbours in $X_2$ with probability at most $2^{-(1-\Ent(0.25/0.9))0.9k}\le2^{-0.13k}$, independently. So with probability at most $2^k2^{-0.13k\cdot0.4k}$ at least half of the elements of $X_1$ have fewer than $k/4$ neighbours in $X_2$. The same holds for $X_4$ and $X_3$.
+If none of these events occurs, there is an edge $x\to y$ with $x\in X_1$, $y\in X_4$, such that $x$ has at least $k/4$ neighbours in $X_2$ and $y$ has at least $k/4$ neighbours in $X_3$. Between these two sets of neighbours there is an edge $x'\to y'$, and $x\to x'\to y'\to y$ is a bypass of $(x,y)$, so $H\notin\cD_n$. The sum of the probabilities is at most $2^{2k+2-k^2/20}+2^{k+1-0.052k^2}\le2^{-0.04k^2}$.
+
+(ii) So assume that there are no such sets $X_i$. Read $\pi$ from the beginning. Let $t_1$ be the first position up to which one of the parts has had $k$ elements; call this part $B$ and the other one $A$. Let $t_2$ be the first position such that $k$ elements of $A$ lie in $(t_1,t_2]$; it exists because fewer than $k$ elements of $A$ come before $t_1$ and $|A|\ge0.49n$. Let $t_3$ be the first position such that $k$ elements of $B$ lie in $(t_2,t_3]$, and $t_3=n$ if there is none. By the assumption fewer than $k$ elements of $A$ come after $t_3$. Let
+\[M=\bigl(A\cap[1,t_2]\bigr)\cup\bigl(A\cap(t_3,n]\bigr)\cup\bigl(B\cap(t_2,t_3]\bigr),\qquad|M|\le4k,\]
+and let $M'$ be $M$ together with all elements that are in more than $\frac n{40}$ missing pairs; there are at most $80\tau n$ of these, so $|M'|\le5\kappa n+4$. Put $s=1$ on $B\cap[1,t_2]$, $s=2$ on $A\cap(t_2,t_3]$ and $s=3$ on $B\cap(t_3,n]$. So $s$ is defined outside $M$, is non-decreasing along $\pi$, and every pair of elements outside $M$ in different parts is standard when directed by $\pi$. Two elements outside $M$ are in the same part if their levels are equal or are $1$ and $3$.
+
+(iii) Let $H\in\cD_n$. Start with $V=M'$. As long as there are $u,v\in W=[n]\sm V$ such that $(u,v)$ is an edge of $H$ that is not standard, or $u,v$ is a conflict in $W$ with respect to $H_V$, add both to $V$. We claim that for each such pair $u,v$ are in the same part, and no element $w\notin M$ of the other part is a neighbour of both.
+
+If $(u,v)$ is an edge, then $u$ comes before $v$ in $\pi$, so $s(u)\le s(v)$, and the levels are equal or $1$ and $3$. A common neighbour would give a triangle. In a conflict (I) with $u\leadsto v$ and $s(u)\ge s(v)$ also $s(u)\le s(v)$, so $s(u)=s(v)$. A neighbour $w\notin M$ of both in the other part has a different level, so it comes after both or before both. If after, $u\leadsto v\to w$ is a bypass of $(u,w)$; if before, $w\to u\leadsto v$ is a bypass of $(w,v)$.
+In a conflict (II) $s(u)=1$, $s(v)=3$ and there is an edge $(p,q)$ with $p\le u$, $v\le q$. A common neighbour $w\notin M$ in the other part has $s(w)=2$, and $p\le u\to w\to v\le q$ is a bypass of $(p,q)$. This proves the claim.
+
+Suppose the step is done at least $L=\lceil\eta_0n/8\rceil$ times. Then there are at least $L/2$ disjoint such pairs in one part. For fixed $u,v\notin M'$ in one part there are at least $0.49n-4k-2\cdot\frac n{40}\ge0.4n$ elements $w\notin M$ of the other part that are joined to both in $G$. So no $w$ is a neighbour of both with probability at most $(\frac34)^{0.4n}\le2^{-0.16n}$, and these events are independent for disjoint pairs in one part. There are at most $2n^{2L}$ families of pairs, so this case has probability at most $2n^{2L}2^{-0.08nL}\le2^{-0.009\eta_0n^2}$.
+Otherwise the procedure stops with $|V|\le5\kappa n+4+2L\le\frac12\eta_0n$, and $(s,[n]\sm V)$ satisfies (K2) and (K4).
+
+(iv) Now move elements from $W$ to $V$, one at a time, as long as there is a $u\in W$ with fewer than $an$ neighbours in $W$. (K2) remains true, and (K4) by Lemma~\ref{levels}. If at most $\frac12\eta_0n$ elements are moved, the result is a core. Otherwise consider the first $\lceil\frac12\eta_0n\rceil$ moved elements. At least $\frac14\eta_0n$ of them are in one part. Each of them has fewer than $an+|V|\le(a+2\eta_0)n$ neighbours in the other part, but at least $0.49n-\frac n{40}\ge0.46n$ neighbours in $G$ there.
+For a given element this has probability at most $2^{-(1-\Ent(0.03))0.46n}\le2^{-0.2n}$, independently for elements of one part. With at most $2^{n+1}$ choices of the set, this case has probability at most $2^{n+1-\eta_0n^2/20}$.
+
+The bounds in (i), (iii), (iv) add up to at most $2^{-0.03\kappa^2n^2}$ for large $n$. This proves (\ref{prob}).\end{proof}
+
+\section{Conflicts and attachments}\label{quasi}
+Let $s$ be a level map on $\Th\subset[n]$ with values in $\{0,1,2,3\}$ and $S\subset E_s$. We call $S$ \emph{quasi-random} on $\Th$ if for $i=0,1,2$ and all $A\subset\Th_i$, $B\subset\Th_{i+1}$ with $|A|,|B|\ge\zeta n$ there is an edge of $S$ from $A$ to $B$. Then it is quasi-random on every subset of $\Th$. For given $\Th,s$ the $S$ that are not quasi-random satisfy
+\begin{equation}\label{notqr}\sum\lambda^{|S|}\le4\cdot4^n\,r^{|E_s|-\zeta^2n^2},\end{equation}
+since for given $i,A,B$ at least $\zeta^2n^2$ pairs are not used; for $\lambda=1$, $r=2$ this bounds their number.
+
+We call $s$ \emph{balanced} on $\Th$ if $|P||Q|\ge\frac{n^2}5$ for the two sides, and $|\Th_0||\Th_3|\le\xi^2n^2$. Then $|P|,|Q|\ge\frac n4$. If the levels that occur on $\Th$ lie in three consecutive integers, the product is $0$ for every way to number four consecutive levels by $0,\dots,3$; otherwise there is only one way. So the notion does not depend on the numbering.
+
+\begin{lemma}[conflicts are expensive]\label{conf} Let $H\in\cD_n$, let $x\ne y$, and let $s$ be a level map on $\Th\cup\{x,y\}$, balanced on $\Th$, with $H[\Th]\subset E_s$ quasi-random on $\Th$. Let $N(x)$ be the set of the elements of $\Th$ joined to $x$ by a standard edge of $H$, and $N(y)$ similarly; suppose both have at least $\frac a2n$ elements. If $x,y$ (in one of the two orders) is a conflict with respect to $H$, then $s(x)-s(y)$ is even and $N(x)\cap N(y)=\emptyset$.\end{lemma}
+\begin{proof} Number the levels by $0,\dots,3$. Let $N^+$ and $N^-$ be the parts of $N$ above and below, so $N^+(x)\subset\Th_{s(x)+1}$ and $N^-(x)\subset\Th_{s(x)-1}$. We write $u,v$ for $x,y$ in the order of the conflict.
+
+\emph{Type} (I): $u\leadsto v$, $d=s(u)-s(v)\ge0$.
+
+$d=0$. A common neighbour $w$ in $N(u)\cap N(v)$ is above both or below both. If above, $u\leadsto v\to w$ is a bypass of $(u,w)$. If below, $w\to u\leadsto v$ is a bypass of $(w,v)$. So there is none.
+
+$d=2$. A common neighbour $w$ is in the level between, and $v\to w\to u\leadsto v$ is closed. So there is none.
+
+$d=3$. Then $s(v)=0$, $s(u)=3$, $N(v)\subset\Th_1$, $N(u)\subset\Th_2$. By quasi-randomness there is an edge $w\to w'$ with $w\in N(v)$, $w'\in N(u)$, and $v\to w\to w'\to u\leadsto v$ is closed. So $d\ne3$.
+
+$d=1$, $s(v)=l$, $s(u)=l+1$. One of $N^\pm(u)$ and one of $N^\pm(v)$ has at least $\frac a4n\ge\zeta n$ elements.
+\begin{itemize}\itemsep0pt
+\item $N^-(u)\subset\Th_l$ and $N^+(v)\subset\Th_{l+1}$: an edge $w\to w'$ between them has the bypass $w\to u\leadsto v\to w'$.
+\item $N^-(u)\subset\Th_l$ and $N^-(v)\subset\Th_{l-1}$: with an edge $w\to w'$, $w\in N^-(v)$, $w'\in N^-(u)$, the walk $w\to w'\to u\leadsto v$ is a bypass of $(w,v)$.
+\item $N^+(u)\subset\Th_{l+2}$ and $N^+(v)\subset\Th_{l+1}$: with an edge $w\to w'$, $w\in N^+(v)$, $w'\in N^+(u)$, the walk $u\leadsto v\to w\to w'$ is a bypass of $(u,w')$.
+\item $N^+(u)\subset\Th_{l+2}$ and $N^-(v)\subset\Th_{l-1}$: then $l=1$ and $|\Th_0||\Th_3|\ge(\frac a4)^2n^2>\xi^2n^2$, so $s$ is not balanced.
+\end{itemize}
+So $d\ne1$.
+
+\emph{Type} (II): $e=s(v)-s(u)\ge2$, $(p,q)\in H$, $p\le u$, $v\le q$. If $e=2$, a common neighbour $w$ is in the level between and $p\le u\to w\to v\le q$ is a bypass of $(p,q)$. If $e=3$, then $N(u)\subset\Th_1$, $N(v)\subset\Th_2$, there is an edge $w\to w'$ between them, and $p\le u\to w\to w'\to v\le q$ is a bypass of $(p,q)$. So $e=2$ and there is no common neighbour.\end{proof}
+An edge $(u,v)$ of $H$ that is not standard is a conflict with respect to $H$: of type (I) if $s(v)\le s(u)$, and of type (II) with $(p,q)=(u,v)$ if $s(v)\ge s(u)+2$.
+
+\begin{lemma}[attachments]\label{att} Let $H\in\cD_n$, let $s$ be a level map on $\Th$ with values in $\{0,\dots,3\}$, balanced, with $H[\Th]\subset E_s$ quasi-random on $\Th$, and let $v\notin\Th$. There is an integer $i\in\{-1,\dots,4\}$ such that all but at most $8\zeta n$ of the neighbours of $v$ in $\Th$ are \emph{standard for $i$}: they are below $v$ and in $\Th_{i-1}$, or above $v$ and in $\Th_{i+1}$.\end{lemma}
+\begin{proof} Let $N^+_l$ and $N^-_l$ be the sets of neighbours above and below $v$ in $\Th_l$. Give $N_l^+$ the index $l-1$ and $N^-_l$ the index $l+1$. A set is \emph{big} if it has at least $\zeta n$ elements. The sets that are not big have together at most $8\zeta n$ elements. So it is enough to show that any two big sets have the same index, which is then $i$. Three facts:
+
+($\alpha$) If a big set lies in $\Th_0$, then $|\Th_3|\le\xi^2n/\zeta\le\zeta n$ and so $|\Th_1|\ge\frac n4-\zeta n\ge2\zeta n$. If a big set lies in $\Th_3$, then $|\Th_2|\ge2\zeta n$. Big sets do not lie in both $\Th_0$ and $\Th_3$, since $\xi<\zeta$.
+
+($\beta$) If $|\Th_j|\ge2\zeta n$ and two big sets lie in levels $j\pm1$ (the same or different ones), then some $w\in\Th_j$ is joined by edges of $H$ to elements of both. Indeed fewer than $\zeta n$ elements of $\Th_j$ are not joined to a given one of them.
+
+($\gamma$) One of $\Th_0,\Th_2$ and one of $\Th_1,\Th_3$ has at least $\frac n8\ge2\zeta n$ elements.
+
+\emph{$N^+_l$ and $N^+_m$, $l<m$.} If $m=l+1$, there is an edge $w\to w'$ between them, and $v\to w\to w'$ is a bypass of $(v,w')$. If $m=l+2$, then $|\Th_{l+1}|\ge2\zeta n$ by ($\alpha$), since $l=0$ or $m=3$. By ($\beta$) there are $w\to w''\to w'$ with $w\in N^+_l$, $w'\in N_m^+$, and $v\to w\to w''\to w'$ is a bypass of $(v,w')$. $m=l+3$ is excluded by ($\alpha$).
+
+\emph{$N^-_l$ and $N^-_m$, $l\ne m$.} This is the previous case with all edges reversed and the levels numbered in the opposite order.
+
+\emph{$N^+_l$ and $N^-_m$ with $m\ne l-2$} (for $m=l-2$ the indices are equal). Let $w'$ denote elements of $N^+_l$ and $w$ elements of $N^-_m$, so $w\to v\to w'$.
+\begin{itemize}\itemsep0pt
+\item $m=l-1$: there is an edge $w\to w'$, with bypass $w\to v\to w'$.
+\item $m=l$: some level next to $l$ has at least $2\zeta n$ elements, by ($\alpha$) if $l\in\{0,3\}$ and by ($\gamma$) if $l\in\{1,2\}$. So there is $w''$ in it joined to some $w$ and some $w'$. If $w''$ is above, $w\to v\to w'\to w''$ is a bypass of $(w,w'')$. If below, $w''\to w\to v\to w'$ is a bypass of $(w'',w')$.
+\item $m=l+1$: there is an edge $w'\to w$, and $v\to w'\to w\to v$ is closed.
+\item $m=l+2$: as before $|\Th_{l+1}|\ge2\zeta n$, there are $w'\to w''\to w$, and $v\to w'\to w''\to w\to v$ is closed.
+\item $|m-l|=3$ is excluded by ($\alpha$).\qedhere
+\end{itemize}\end{proof}
+
+\section{The exact expansion}\label{expansion}
+Let $X\subset[n]$, $\La=[n]\sm X$, and let $s$ be a class of level maps on $\La$. For $U\subset X$ let $\varphi_{U,s}(H)=1$ if $H$ has a core $(s',W')$ with $[n]\sm W'\subset U$ and $s'=s$ on $\La$ (as classes), and $\varphi_{U,s}(H)=0$ otherwise. Put
+\[\psi_{X,s}(H)=\sum_{U\subset X}(-1)^{|X\sm U|}\varphi_{U,s}(H),\qquad|\psi_{X,s}(H)|\le2^{|X|}.\]
+
+\begin{lemma}\label{exact} (a) If $H\notin\Ex$, then $\sum_{X,s}\psi_{X,s}(H)=1$. Hence
+\begin{equation}\label{sum1}Z_n=\sum_{X,s}\sum_{H\in\cD_n}\psi_{X,s}(H)\,z^{|H|}\omega(H)+R_n,\qquad|R_n|\le2^{-\gamma n^2/4}|T_n(z)|.\end{equation}
+(b) If $\psi_{X,s}(H)\ne0$, then for each $x\in X$ there is a core $(s^x,W^x)$ of $H$ with $x\notin W^x$, $[n]\sm W^x\subset X$ and $s^x=s$ on $\La$, such that no level map on $W^x\cup\{x\}$ that extends $s^x$ is a core together with $W^x\cup\{x\}$.\end{lemma}
+\begin{proof} (a) Let $\varphi_U(H)=1$ if $H$ has a core $(s',W')$ with $[n]\sm W'\subset U$, and $0$ otherwise. For $U\subset X$ all such cores have $W'\supset\La$, and as $H\notin\Ex$ they define the same class on $\La$. So $\sum_s\varphi_{U,s}(H)=\varphi_U(H)$, and
+\[\sum_{X,s}\psi_{X,s}(H)=\sum_U\varphi_U(H)\sum_{X\supset U}(-1)^{|X\sm U|}=\varphi_{[n]}(H)=1 .\]
+For every $H$ we have $\sum_{X,s}|\psi_{X,s}(H)|\le\sum_X2^{|X|}4^{n-|X|}=6^n$. So $|R_n|\le(1+6^n)\sum_{H\in\Ex}|z^{|H|}|$. Use Lemma~\ref{exc} and Section~\ref{conv}.
+
+(b) $\varphi_{U,s}(H)$ is non-decreasing in $U$. If $\varphi_{U\cup\{x\},s}(H)=\varphi_{U,s}(H)$ for all $U\subset X\sm\{x\}$, the terms of $\psi_{X,s}(H)$ cancel in pairs. So there is $U\subset X\sm\{x\}$ with $\varphi_{U\cup\{x\},s}(H)=1$ and $\varphi_{U,s}(H)=0$. Take a core for $U\cup\{x\}$. Its complement contains $x$, and if it could be extended to $x$ as a core, then $\varphi_{U,s}(H)=1$.\end{proof}
+From now on $s$ also denotes a representative of its class with values in $\{0,1,2,3\}$, and $s^x$ is normalised by an additive constant such that $s^x=s$ on $\La$ (if $\La\ne\emptyset$).
+
+\medskip\noindent\textbf{What depends on what.} Fix $X$ and $s$. If $\psi_{X,s}(H)\ne0$, then $H$ has a core $(s',W')$ with $W'\supset\La$, $s'=s$ on $\La$, so $H[\La]\subset E_s$. For $H\in\cD_n$ with $H[\La]\subset E_s$ let
+\[D=\{u\in\La:u\text{ has fewer than }an\text{ neighbours in }\La\},\qquad\La_0=\La\sm D,\]
+\[A=X\cup D,\qquad J=H_A,\qquad S=H[\La_0].\]
+So $H=J\cup S$, $S\subset E_s$, and every edge of $J$ has an end in $A=[n]\sm\La_0$. Let $(s',W')$ be a pair with $W'\supset\La$, $s'=s$ on $\La$. (K3) holds for all $u\in\La_0$, since they have enough neighbours in $\La$. For $u\in W'\sm\La_0\subset A$, (K3) is a condition on $J$. In (K2) the edges inside $\La_0$ are standard, the others are in $J$. As $[n]\sm W'\subset X$, (K4) is a condition on $J$. We say that $(s',W')$ is a \emph{$J$-core} if (K1) holds, $J[W']\subset E_{s'}$, every $u\in W'\sm\La_0$ has at least $an$ neighbours in $J$ that lie in $W'$, and there is no conflict in $W'$ with respect to the edges of $J$ with an end in $[n]\sm W'$. So for the $H$ considered, $\psi_{X,s}(H)=\tilde\psi(J)$, where $\tilde\psi$ is defined like $\psi_{X,s}$, with $J$-cores in place of cores, and Lemma~\ref{exact}(b) holds for $J$-cores with the same proof.
+
+If $\tilde\psi(J)\ne0$, there is a $J$-core $(s',W')$. In the diagram $J\in\cD_n$ it satisfies (K2) and (K4). By Lemma~\ref{levels}, applied to $J$ and to $A\supset[n]\sm W'$, there is no conflict in $\La_0$ with respect to $J$. So Lemma~\ref{cubes} applies, and the possible sets $S$ are exactly the subsets of $\Fr=\Fr(J,s)$ (on $\La_0$) which are \emph{typical}: every $u\in\La_0$ has at least $an$ neighbours in $\La$ with respect to $J\cup S$. Therefore
+\begin{equation}\label{cubesum}\sum_{H\in\cD_n}\psi_{X,s}(H)\,z^{|H|}\omega(H)=\sum_D\sum_J\tilde\psi(J)\,z^{|J|}\sum_{\substack{S\subset\Fr\\\text{typical}}}z^{|S|}\omega(J\cup S),\end{equation}
+where $J$ runs over the diagrams whose edges all have an end in $X\cup D$, with $J[\La]\subset E_s$, in which each $u\in D$ has fewer than $an$ neighbours in $\La$.
+
+\medskip\noindent\textbf{Partners.} Let $\tilde\psi(J)\ne0$ and $x\in X$. Fix a $J$-core $(s^x,W^x)$ as in Lemma~\ref{exact}(b), by a rule that depends on $J$ (and $X,s,D$) only. Let $i$ be a level such that $s^x$ together with $x\mapsto i$ is a level map on $W^x\cup\{x\}$; there are at most $7$ such $i$. Suppose that $x$ has at least $an$ neighbours in $W^x$. Then this level map on $W^x\cup\{x\}$ satisfies (K1) and (K3), but it is not a $J$-core. So there is an edge of $J$ inside $W^x\cup\{x\}$ which is not standard, or a conflict in $W^x\cup\{x\}$ with respect to the edges of $J$ with an end in $[n]\sm(W^x\cup\{x\})$. Since $(s^x,W^x)$ is a $J$-core and this set of edges is contained in the one for $W^x$, the edge or the conflict is not inside $W^x$. So it contains $x$ and an element $y\in W^x$. Fix one and call it the \emph{partner} $y_{x,i}$. Fix also an element of $W^x$ of lowest level and one of highest level.
+Let $Y_J$ be the set of all these elements, for all $x$ and $i$, that lie in $\La_0$. Then $|Y_J|\le9|X|$, and $Y_J$ depends on $J$ only.
+
+\section{Short intervals}\label{short}
+For $K=1$ we have $\omega=1$, and this section is not needed: there are no blocks, $\omega_0=1$ below, and $\cQ(S)=\{\emptyset\}$ by definition. Let $K\ge2$. We fix $X,s,D$ and $J$ with $\tilde\psi(J)\ne0$, and consider $S\subset\Fr$, $H=J\cup S$. Let $I(u,v)$ be the set of elements between $u$ and $v$ in $H$. By Lemma~\ref{cubes}
+\begin{equation}\label{up}\text{along every path in $H$ the levels of its elements in $\La_0$ increase strictly.}\end{equation}
+
+For $u\in A$ let $\Gu_u$ be the set of the $t\in\La_0$ that are reached from $u$ by a path of $J$ whose only element in $\La_0$ is $t$, and $\Gd_u$ the set of the $t\in\La_0$ from which $u$ is reached by such a path. For $u\in\La_0$ let $\Gu_u=\Gd_u=\{u\}$. If $\Gu_u\ne\emptyset$, let $\zl(u)$ be the lowest level on $\Gu_u$ and $\Au_u=\{t\in\Gu_u:s(t)=\zl(u)\}$. If $\Gd_v\ne\emptyset$, let $\zh(v)$ be the highest level on $\Gd_v$ and $\Ad_v=\{t\in\Gd_v:s(t)=\zh(v)\}$. Let $d(u,v)=\zh(v)-\zl(u)$ if both are defined. All this depends on $J$ only. The first element in $\La_0$ of a path from $u$ to $v$ lies in $\Gu_u$ and the last one in $\Gd_v$. So their levels are at least $\zl(u)$ and at most $\zh(v)$.
+
+For $t,v\in\La_0$ with $s(v)=s(t)+2$ the pair $\{t,v\}$ is \emph{poor} if there are fewer than $K$ elements $w\in\La_0$ with $t\to w\to v$ in $S$ (possibly none). Let $\cQ(S)$ be the family of all $\Delta\subset\La_0$ such that every element of $\Delta$ is in a poor pair with another element of $\Delta$. It contains $\emptyset$ and is closed under unions; let $\Delta_{\max}(S)$ be its largest member.
+
+A \emph{block} is a set $B=\Au_u\times\Ad_v$ of pairs in $E_s$ for an ordered pair $(u,v)$ with $u\ne v$, not both in $\La_0$, and $d(u,v)=1$. There are at most $2|A|n$ blocks; blocks of different pairs $(u,v)$ are counted separately, even if they are equal as sets. A set of pairs is \emph{sparse} if it is contained in $A'\times B'$ with $|A'|,|B'|<K$.
+
+\begin{lemma}\label{shortl} There are functions $\omega_0(J,\Delta;S)$ of modulus $1$, for $\Delta\subset\La_0$, which depend on $S$ only through the set $S_\Delta$ of the edges of $S$ with an end in $\Delta$, and functions $f_B(S\cap B)$ for the blocks $B$, with $|f_B|=1$, $|f_B-1|\le\delta$ and $f_B=1$ unless $S\cap B$ is sparse, such that the following holds. Let $|D|\le\eta_2n$, let $S\subset\Fr$ be typical and quasi-random on $\La_0$, and $\Delta=\Delta_{\max}(S)$. Then for large $n$
+\begin{equation}\label{factor}\omega(J\cup S)=\omega_{J,\Delta}(S),\qquad\omega_{J,\Delta}(S):=\omega_0(J,\Delta;S)\prod_Bf_B(S\cap B).\end{equation}
+If $A=\Delta=\emptyset$, then $\omega_{J,\Delta}(S)=1$.\end{lemma}
+\begin{proof} The \emph{factor} of an ordered pair $(u,v)$, $u\ne v$, in a diagram is $w_{|I|}$ if $u<v$ in it and the set $I$ of elements between them has $1\le|I|<K$; otherwise it is $1$. So $\omega(H)$ is the product of the factors of all pairs in $H$. The relation $u<v$ and the set $I(u,v)$ are determined by the set of all paths from $u$ to $v$. An edge of $S$ on a path joins two consecutive elements of the path in $\La_0$, of levels $m$ and $m+1$. We go through the pairs.
+
+(1) $d(u,v)$ is undefined or $\le0$. By (\ref{up}) a path from $u$ to $v$ has at most one element in $\La_0$, so it contains no edge of $S$. The factor in $H$ is the factor in $J$, and also in $J\cup S_\Delta$ for every $\Delta$.
+
+(2) $d(u,v)=1$ and $u,v\in\La_0$. A path from $u$ to $v$ that contains an edge of $S$ is the single edge $(u,v)$. If $u\leadsto_Jv$, then $(u,v)\notin\Fr$, so $(u,v)\notin S$, and the factor is the same in $H$, in $J$ and in $J\cup S_\Delta$. If not, then in $H$, and also in $J\cup S_\Delta$, either $(u,v)$ is a link or $u<v$ does not hold. So the factor is $1$ in both, even if $(u,v)$ is in $S$ and not in $S_\Delta$.
+
+(3) $d(u,v)=1$ and not both of $u,v$ are in $\La_0$. By (\ref{up}) an edge of $S$ on a path from $u$ to $v$ goes from level $\zl(u)$ to level $\zh(v)$, so it begins in the first element in $\La_0$ and ends in the last one, and is in $B=\Au_u\times\Ad_v$. So the factor in $H$ is the factor in $J\cup(S\cap B)$; this is $f_B(S\cap B)$. If it is not $1$, consider the set $A'$ of the $t\in\Au_u$ at which an edge of $S\cap B$ begins. If $u\in\La_0$, then $A'\subset\{u\}$. If not, all $t\in A'$ are strictly between $u$ and $v$, so $|A'|\le|I(u,v)|<K$. The same holds for the ends of these edges. So $S\cap B$ is sparse.
+
+(4) $d(u,v)=2$ and $\Au_u\cup\Ad_v\subset\Delta$. An edge of $S$ on a path from $u$ to $v$ goes from level $\zl(u)$ to $\zl(u)+1$, and then it begins in the first element in $\La_0$, which is in $\Au_u$, or from $\zl(u)+1$ to $\zh(v)$, and then it ends in the last one, which is in $\Ad_v$. So it is in $S_\Delta$, and the factor in $H$ is the factor in $J\cup S_\Delta$.
+
+Let $\omega_0(J,\Delta;S)$ be the product of the factors of the pairs in (1), (2) and (4), all computed in the diagram $J\cup S_\Delta$. This defines $\omega_0$ and $f_B$ for all $S\subset\Fr$ and all $\Delta$. It remains to show that the other pairs have factor $1$ in $H$ under the assumptions of the lemma.
+
+(5) $d(u,v)=2$, and some element $t$ of $\Au_u\cup\Ad_v$ is not in $\Delta=\Delta_{\max}(S)$. Say $t\in\Au_u$; the other case is dual. Take any $t'\in\Ad_v$. The pair $\{t,t'\}$ is not poor, since otherwise $\Delta\cup\{t,t'\}\in\cQ(S)$. So there are at least $K$ elements $w$ with $t\to w\to t'$, and they are strictly between $u$ and $v$, because $u\le t$ and $t'\le v$. So the factor is $1$.
+
+(6) $d(u,v)=3$. Take $t\in\Au_u$, $t'\in\Ad_v$. They have levels $m$ and $m+3$, which are the lowest and the highest level on $\La$. As $S$ is typical, $t$ has at least $an$ neighbours in $\La$; these have level $m+1$, and at least $(a-\eta_2)n$ of them are in $\La_0$. Similarly $t'$ has at least $(a-\eta_2)n$ neighbours in $\La_0$, all of level $m+2$. As $S$ is quasi-random, all but at most $\zeta n$ of the neighbours $w$ of $t$ have an edge to a neighbour of $t'$. They are between $u$ and $v$, and there are at least $(a-\eta_2-\zeta)n\ge K$ of them. So the factor is $1$.
+
+Since $s$ has values in $\{0,1,2,3\}$ on $\La$, $d(u,v)\ge4$ does not occur. If $A=\Delta=\emptyset$, then $J=\emptyset$, there are no blocks, no pair as in (4), and the pairs in (1) and (2) have factor $1$.\end{proof}
+
+\begin{lemma}\label{absblock} Let $V\supset A$, $\Th=[n]\sm V$, $F=\Fr\cap\Th^2$, and let the edges of $S$ that are not in $\Th^2$ be fixed. Then the sum over the remaining part $S_\Th$ of $S$ satisfies
+\[\Bigl|\sum_{S_\Th\subset F}z^{|S_\Th|}\prod_Bf_B(S\cap B)\Bigr|\le q^{|F|}(1+C_K\delta)^{2|A|n}.\]\end{lemma}
+\begin{proof} Expand $\prod_B(1+(f_B-1))$. Consider the term of a set $\{B_1,\dots,B_m\}$ of blocks. The product of the $f_{B_i}-1$ has modulus at most $\delta^m$ and vanishes unless every $S\cap B_i$ is sparse. The pairs of $F$ outside $B_1\cup\dots\cup B_m$ are free, and each gives a factor $1+z$. For the other pairs take absolute values and consider one after the other the disjoint sets $F_i=(B_i\cap F)\sm(B_1\cup\dots\cup B_{i-1})$. Let $F_i$ have $t$ elements. A sparse subset of $F_i$ lies in some $A'\times B'$, where $A',B'$ have fewer than $K$ elements and are chosen among the at most $t$ first and the at most $t$ second entries that occur in $F_i$. So the sum of $\lambda^{|\cdot|}$ over the sparse subsets of $F_i$ is at most
+$(t+1)^{2K}2^{K^2}(1+\delta)^{K^2}\le C_Kq^t$. So the term is at most $\delta^mC_K^mq^{|F|}$. Sum over all sets of blocks.\end{proof}
+
+\noindent\textbf{Expansion of $\omega$.} Order $\cQ(S)$ by inclusion. Its Moebius function $\mu_S(\Delta,\Delta')$, for $\Delta\subset\Delta'$ in $\cQ(S)$, is defined by $\mu_S(\Delta,\Delta)=1$ and
+\[\mu_S(\Delta,\Delta')=-\sum_{\Delta''\in\cQ(S),\ \Delta\subset\Delta''\subsetneq\Delta'}\mu_S(\Delta,\Delta'')\qquad(\Delta\ne\Delta').\]
+So $\sum_{\Delta\subset\Delta''\subset\Delta'}\mu_S(\Delta,\Delta'')=0$ for $\Delta\ne\Delta'$. Hence for every function $g$ on $\cQ(S)$, exchanging the sums, $g(\Delta_{\max}(S))=\sum_{\Delta'\in\cQ(S)}\sum_{\Delta\subset\Delta'}\mu_S(\Delta,\Delta')g(\Delta)$. So for $S$ as in Lemma~\ref{shortl}
+\begin{equation}\label{moeb}\omega(J\cup S)=\sum_{\Delta'\in\cQ(S)}\ \sum_{\Delta\in\cQ(S),\,\Delta\subset\Delta'}\mu_S(\Delta,\Delta')\,\omega_{J,\Delta}(S).\end{equation}
+The number $\mu_S(\Delta,\Delta')$ depends only on the members of $\cQ(S)$ inside $\Delta'$, so only on which pairs inside $\Delta'$ are poor, so only on $S_{\Delta'}$. We need a bound for it. P.~Hall's formula says $\mu_S(\Delta,\Delta')=\sum_{j\ge0}(-1)^jc_j$, where $c_j$ is the number of chains $\Delta=\Delta_0\subsetneq\dots\subsetneq\Delta_j=\Delta'$ in $\cQ(S)$; it follows from the definition by induction, by splitting off the last member. So $|\mu_S(\Delta,\Delta')|$ is at most the number of chains. A chain is determined by the function that gives for each element of $\Delta'\sm\Delta$ the index of the first member that contains it. So $|\mu_S(\Delta,\Delta')|\le n^{|\Delta'|}$.
+
+\section{Estimates}\label{est}
+\subsection{Which terms occur}\label{terms}
+Consider the terms with $|X|\le\eta_1n$ and $|D|\le\eta_2n$ in (\ref{sum1}), (\ref{cubesum}). Insert (\ref{moeb}) in (\ref{cubesum}), also for the $S$ that are not quasi-random; the error is treated in (A3) below. For $\Delta'\in\cQ(S)$ put $Y=Y_J\cup\Delta'\subset\La_0$. Call $u\in\La_0$ \emph{low} if it has fewer than $an$ neighbours in $\La$ with respect to $J\cup S$. That $S$ is typical means that no $u\in\La_0$ is low. Keep this condition for $u\in Y$, and for the other $u$ write
+\[\prod_{u\in\La_0\sm Y}(1-1[u\text{ low}])=\sum_{D'\subset\La_0\sm Y}(-1)^{|D'|}\,1[\text{all }u\in D'\text{ are low}].\]
+So the sum is now over $X,s,D,J,\Delta\subset\Delta',D'$ and $S$. For such a term put
+\[V=X\cup D\cup Y\cup D',\quad k=|V|,\quad\Th=[n]\sm V,\quad F=\Fr(J,s)\cap\Th^2,\]
+let $J'$ be the set of all edges of $H=J\cup S$ with an end in $V$, and $S_\Th=H[\Th]$ the set of the other edges, a subset of $F$. The union $X\cup D\cup Y\cup D'$ is disjoint, and
+\begin{equation}\label{k}k\le10|X|+|D|+|\Delta'|+|D'|.\end{equation}
+All conditions on $H$ depend on $J'$ only: $J$ is the set of edges of $J'$ with an end in $X\cup D$, and it determines $\tilde\psi(J)$, the condition for $D$, $\Fr(J,s)$ and $Y_J$. The conditions that the elements of $D'$ are low and those of $Y$ are not depend on the edges at $D'$ and $Y$. That $\Delta,\Delta'\in\cQ(S)$, and the values of $\mu_S(\Delta,\Delta')$ and $\omega_0(J,\Delta;S)$, depend on $J$ and the edges at $\Delta'$. So for a given $J'$ the set $S_\Th$ runs over \emph{all} subsets of $F$, and by Lemma~\ref{absblock} the terms with given $X,s,D,\Delta,\Delta',D',Y$ have together a modulus of at most
+\begin{equation}\label{term}2^{|X|}\,n^{|\Delta'|}\,(1+C_K\delta)^{2kn}\sum_{J'}\lambda^{|J'|}q^{|F|}.\end{equation}
+
+\subsection{Absolute terms}\label{absolute}
+The following contributions may be neglected. We take absolute values everywhere. There are $2^{O(n)}$ choices of $X,s,D,\Delta,\Delta',D',Y$, and the coefficients are $2^{O(n\log n)}$. So by Section~\ref{conv} it is enough to show that for given parameters there are few diagrams $H$ (in (A6) the sum over $S_\Th$ is done first). On a set where $H\subset E_s$, with sides $P$ and $Q$, one can count $H$ by choosing for each element of $P$ its set of neighbours in $Q$. We use:
+
+($\ast$) If $|P||Q|\ge\frac{n^2}5$ and each of the elements of $I\subset P$ has at most $1.1an$ neighbours in $Q$, then the number of possible sets of edges between $P$ and $Q$, for given $I$, is at most $2^{n^2/4-0.15n|I|}$. Indeed $|Q|\ge\frac n4$, and an element of $I$ has at most $2^{\Ent(1.1a)n}\le2^{0.1n}$ sets of neighbours.
+
+\medskip\noindent(A1) \emph{$|X|>\eta_1n$.} Here we use (\ref{sum1}) directly. By $\sum_{X,s}|\psi_{X,s}(H)|\le6^n$ and Lemma~\ref{exc} the $H\in\Ex$ may be left out. Let $H\in\cD_n\sm\Ex$ and $\psi_{X,s}(H)\ne0$. Then $H$ has a core $(s_*,W_*)$ with $V_*=[n]\sm W_*\subset X$. There are $2^{O(n)}$ choices of $W_*,s_*$, and then at most $3^{\eta_0n^2}\le2^{1.6\eta_0n^2}$ choices of the edges with an end in $V_*$. The other edges form a set $H[W_*]\subset E_{s_*}$.
+
+By (\ref{notqr}) the $H$ with $H[W_*]$ not quasi-random are few, since $1.6\eta_0<\frac12\zeta^2$. The $H$ with $|E_{s_*}|\le\frac{n^2}4-\frac12\xi^2n^2$ are few, since $1.6\eta_0<\frac14\xi^2$. For the others (\ref{Es}) gives $|P||Q|\ge\frac{n^2}4-\frac12\xi^2n^2$ for the sides of $W_*$, and if four levels occur in $W_*$, the product of the sizes of the lowest and the highest one is at most $\frac12\xi^2n^2$. So $s_*$ is balanced on every subset of $W_*$ that misses at most $\eta_0n$ of its elements.
+
+Let $X'=X\sm V_*$, so $|X'|\ge\eta_1n-\eta_0n\ge\frac12\eta_1n$. For $x\in X'$ let $(s^x,W^x)$ be the core of Lemma~\ref{exact}(b), so $x\in W_*\sm W^x$. As $H\notin\Ex$, we may normalise $s^x$ such that $s^x=s_*$ on $W^x\cap W_*$. Let $i=s_*(x)$. One of the following three cases occurs for at least $\frac18\eta_1n$ of the $x\in X'$.
+
+\emph{Case 1: $s^x$ with $x\mapsto i$ is not a level map on $W^x\cup\{x\}$.} Then there is $u\in W^x$ with $s^x(u)\le i-4$ or with $s^x(u)\ge i+4$. Consider the first possibility; the second is dual. By (K3) $u$ has at least $(a-\eta_0)n$ neighbours in $W^x\cap W_*$, of level $s^x(u)\pm1\le i-3$. The levels of $W_*$ lie in four consecutive integers that contain $i$. So these neighbours have level $i-3$, which is the lowest level of $W_*$, and $i$ is the highest. One of the two possibilities occurs for at least $\frac1{16}\eta_1n$ of the $x$, and then the lowest and the highest level of $W_*$ have sizes with product at least $(a-\eta_0)\frac{\eta_1}{16}n^2\ge\frac{a\eta_1}{20}n^2$. So $|E_{s_*}|\le\frac{n^2}4-\frac{a\eta_1}{20}n^2$, and such $H$ are few, since $1.6\eta_0<\frac{a\eta_1}{40}$.
+
+\emph{Case 2: it is a level map, and $x$ has fewer than $an$ neighbours in $W^x$.} Then $x$ has fewer than $(a+\eta_0)n$ neighbours in $W_*$. At least $\frac1{16}\eta_1n$ of these $x$ are in one side of $W_*$, and by ($\ast$) there are at most $2^{n^2/4-0.15\eta_1n^2/16+1.6\eta_0n^2+O(n)}$ such $H$. They are few.
+
+\emph{Case 3: it is a level map, and $x$ has at least $an$ neighbours in $W^x$.} By the choice of $(s^x,W^x)$ the extended pair is not a core. As in the paragraph ``Partners'' there is $y=y_x\in W^x$ such that the edge between $x$ and $y$ is not standard, or $x,y$ is a conflict with respect to $H$. Apply Lemma~\ref{conf} with $\Th=W_*\cap W^x$. All neighbours of $x$ in $\Th$ are standard since $x\in W_*$, and all neighbours of $y$ in $\Th$ are standard since $y\in W^x$; there are at least $(a-\eta_0)n$ of them in both cases. So $x$ and $y$ have levels of the same parity, and no common neighbour in $\Th$. Hence they have at most $\eta_0n$ common neighbours in $W_*$.
+By the remark on maps in Section~\ref{conv} there is a set $I$ of at least $\frac1{48}\eta_1n$ of these $x$, all in one side $P$ of $W_*$, such that $y_x\notin I$ for $x\in I$. Fix $I$ and the map $x\mapsto y_x$ on $I$ ($2^{O(n\log n)}$ choices), then the edges with an end in $V_*$, then the edges between $P\sm I$ and $Q$. As $y_x\in V_*\cup(P\sm I)$, the set $N(y_x)\cap Q$ is now known. It has at least $(a-\eta_0)n$ elements, and at most $\eta_0n$ of them are neighbours of $x$. So for each $x\in I$ there are at most $2^{|Q|-(a-\eta_0)n+\Ent(\eta_0)n}\le2^{|Q|-an/2}$ possible sets of neighbours in $Q$. Altogether there are at most
+\[2^{n^2/4+1.6\eta_0n^2-\frac a2\cdot\frac{\eta_1}{48}n^2+O(n\log n)}\]
+such $H$, and they are few, since $1.6\eta_0<\frac{a\eta_1}{200}$.
+
+\medskip\noindent(A2) \emph{$|X|\le\eta_1n$, $|D|>\eta_2n$.} The edges with an end in $X$ have at most $2^{1.6\eta_1n^2}$ choices, and $H[\La]\subset E_s$. If the sides of $\La$ have $|P||Q|<\frac{n^2}5$, there are few $H$. Otherwise at least $\frac12\eta_2n$ elements of $D$ are in one side, and by ($\ast$) there are at most $2^{n^2/4-0.07\eta_2n^2+1.6\eta_1n^2+O(n)}$ diagrams, few since $1.6\eta_1\le0.04\eta_2$.
+
+\medskip\noindent(A3) \emph{$|X|\le\eta_1n$, $|D|\le\eta_2n$, $S$ not quasi-random on $\La_0$.} There are at most $2^{3.2\eta_2n^2}$ sets $J$. By (\ref{notqr}) there are few $H$, since $3.2\eta_2<\frac12\zeta^2$. This bounds the terms with such $S$ in (\ref{cubesum}) and also on the right side of (\ref{moeb}), where all $\omega_{J,\Delta}$ have modulus $1$. So it bounds the error made by using (\ref{moeb}) for these $S$.
+
+\medskip\noindent(A4) \emph{$|X|\le\eta_1n$, $|D|\le\eta_2n$, $|\Delta'|>\eta_3n$, before typicality is expanded.} Here $S$ is typical. Each $x\in\Delta'$ is in a poor pair with some $y_x\in\Delta'$. The levels of $x$ and $y_x$ differ by $2$, so they are on the same side of $\La_0$; both have at least $(a-\eta_2)n$ neighbours in $\La_0$; and their common neighbours in $\La_0$ are in the level between, so there are fewer than $K$. As in Case 3 of (A1) there is $I\subset\Delta'$ with $|I|\ge\frac16\eta_3n$, in one side, with $y_x\notin I$ for $x\in I$. Choose $J$, then the edges between $P\sm I$ and $Q$, then for $x\in I$ the set $N(x)\cap Q$, which has fewer than $K$ elements in the known set $N(y_x)\cap Q$. The number of $H$ is at most
+\[2^{n^2/4+3.2\eta_2n^2-(a-\eta_2)\frac{\eta_3}6n^2+O(n\log n)},\]
+few since $3.2\eta_2\le0.064a\eta_3$.
+
+\medskip\noindent(A5) \emph{$|X|\le\eta_1n$, $|D|\le\eta_2n$, $|\Delta'|\le\eta_3n$, $|D'|>\eta_3n$.} As in (A2): there are at most $2^{3.2\eta_2n^2}$ sets $J$, and at least $\frac12\eta_3n$ elements of $D'$ in one side of $\La_0$, each with fewer than $an$ neighbours in $\La_0$. Here $3.2\eta_2<0.07\eta_3$.
+
+\medskip\noindent(A6) \emph{$|X|\le\eta_1n$, $|D|\le\eta_2n$, $|\Delta'|,|D'|\le\eta_3n$, $k\ge1$, and $s$ is not balanced on $\Th$.} By (\ref{k}) $k\le10\eta_1n+\eta_2n+2\eta_3n\le3\eta_3n$, so there are at most $3^{3\eta_3n^2}\le2^{4.8\eta_3n^2}$ sets $J'$. Let $E_s(\Th)$ be the set of standard pairs in $\Th^2$. By (\ref{Es}) $|F|\le|E_s(\Th)|\le\frac{n^2}4-\xi^2n^2$. So (\ref{term}) is at most
+\[2^{4.8\eta_3n^2+O(n\log n)}(1+C_K\delta)^{2n^2}(1+\delta)^{n^2/4}(2+\delta)^{n^2/4-\xi^2n^2}.\]
+Here $4.8\eta_3<\frac12\xi^2$, and the factors with $\delta$ are at most $2^{(3C_K\delta+\delta)n^2}\le2^{\frac14\xi^2n^2}$, since $C_K\delta\le10^{-16}$. So this is at most $2^{-\frac15\xi^2n^2}|T_n(z)|$ for large $n$.
+
+\medskip What remains are the terms with $|X|\le\eta_1n$, $|D|\le\eta_2n$, $|\Delta'|,|D'|\le\eta_3n$ for which $k=0$, or $1\le k\le3\eta_3n$ and $s$ is balanced on $\Th$.
+
+\subsection{Few exceptional elements}\label{few}
+\begin{lemma}\label{gain} Let $1\le k\le3\eta_3n$ and let $s$ be balanced on $\Th$, with sides $P,Q$ of $\Th$ and $\mu=\max(|P|,|Q|)$. For fixed $X,s,D,\Delta,\Delta',D',Y$ and large $n$ the sum in (\ref{term}), over all $J'$ that satisfy the conditions, is
+\[\sum_{J'}\lambda^{|J'|}q^{|F|}\le2^{-gkn}\,q^{|E_s(\Th)|+\mu k},\qquad g=\frac a{200}.\]\end{lemma}
+\begin{proof} Write $E=E_s(\Th)$. The sum of $\lambda^{|J'|}$ over \emph{all} sets of directed edges with an end in $V$, with at most one direction for each pair, is at most $(1+2\lambda)^{kn}\le2^{1.6kn}$. So the $J'$ with $|F|\le|E|-4kn$ contribute at most $2^{1.6kn}q^{|E|-4kn}\le2^{-2kn}q^{|E|}$. For the others, as $q\le r$,
+\[q^{|F|}=\Bigl(\frac qr\Bigr)^{|F|}r^{|F|}\le\Bigl(\frac qr\Bigr)^{|E|-4kn}r^{|F|},\qquad r^{|F|}=\sum_{S_\Th\subset F}\lambda^{|S_\Th|}.\]
+Here $J'\cup S_\Th\in\cD_n$ by Lemma~\ref{cubes}. So their contribution is at most $(q/r)^{|E|-4kn}\,\Sigma$ with
+\begin{equation}\label{inner}\Sigma=\sum_{S_\Th\subset E}\lambda^{|S_\Th|}\sum_{J'}\lambda^{|J'|},\end{equation}
+where the inner sum is over the $J'$ that satisfy the conditions and for which $J'\cup S_\Th\in\cD_n$. We shall show
+\begin{equation}\label{Sigma}\Sigma\le2\cdot2^{-\frac a{90}kn}r^{|E|+\mu k}.\end{equation}
+Then the contribution is at most $2(r/q)^{4kn+\mu k}2^{-\frac a{90}kn}q^{|E|+\mu k}\le2\cdot2^{15\delta kn-\frac a{90}kn}q^{|E|+\mu k}$. Note what happened: the sum of absolute values returns $r^{|E|}$, the factor $(q/r)^{|E|-4kn}$ turns it back into $q^{|E|}$, and the loss is only $2^{15\delta kn}$. Since $kn\ge n$ and $15\delta<\frac a{90}-\frac a{200}$, the lemma follows for large $n$.
+
+\emph{$S_\Th$ not quasi-random.} By (\ref{notqr}) these terms of (\ref{inner}) are at most $4\cdot4^nr^{|E|-\zeta^2n^2}2^{1.6kn}$. As $kn\le3\eta_3n^2$ and $4.9\eta_3<0.9\zeta^2$, this is at most $2^{-\frac a{90}kn}r^{|E|}$ for large $n$.
+
+\emph{$S_\Th$ quasi-random.} We show that the inner sum is at most $2^{-\frac a{90}kn}r^{\mu k}$. Then (\ref{Sigma}) follows, since $\sum_{S_\Th\subset E}\lambda^{|S_\Th|}=r^{|E|}$. The edges with both ends in $V$ have total weight at most $(1+2\lambda)^{k^2/2}\le2^{0.8k^2}\le2^{2.4\eta_3kn}$. Now consider the edges between $v\in V$ and $\Th$. Let $H=J'\cup S_\Th$.
+
+\emph{Basic bound.} By Lemma~\ref{att} there is $i$ such that all but at most $8\zeta n$ neighbours of $v$ in $\Th$ are standard for $i$. The standard ones are a subset of $R_i=\Th_{i-1}\cup\Th_{i+1}$, and their directions are determined. $R_i$ lies in one side, so $|R_i|\le\mu$. So the total weight of the possible sets of edges between $v$ and $\Th$ is, for large $n$, at most
+\[6\cdot2^{\Ent(8\zeta)n}(2\lambda)^{8\zeta n}\,r^{|R_i|}\le2^{hn}r^\mu,\qquad h=\Ent(8\zeta)+10\zeta\le\frac a{220}.\]
+We shall see that at least $\frac k{30}$ of the elements of $V$ admit a better bound. Note $\mu\ge\frac12|\Th|\ge0.49n$.
+
+\emph{$v\in D\cup D'$.} Then $v\in\La$ has fewer than $an$ neighbours in $\La\supset\Th$, and all are standard. The weight is at most $2^{\Ent(a)n}(1+\delta)^{an}\le2^{0.1n}$.
+
+\emph{$v\in X$ with fewer than $2an$ neighbours in $\Th$.} The weight is at most $2^{\Ent(2a)n}(2+2\delta)^{2an}\le2^{0.18n}$.
+
+\emph{$v=x\in X$ with at least $2an$ neighbours in $\Th$.} Let $i=i_x$ be the integer of Lemma~\ref{att}. Then at least $2an-8\zeta n\ge an$ neighbours of $x$ in $\Th$ are standard for $i$. They are neighbours in $J$, since $x\in X$, and $\Th\subset\La\subset W^x$, where $(s^x,W^x)$ is the $J$-core from the paragraph ``Partners'', with $s^x=s$ on $\La$. Every $u\in W^x$ that is in $Y_J$ or not in $\La_0$ has at least $an$ neighbours in $W^x$, all standard for $s^x$: if $u\in Y_J$, then $u$ is not low and has them in $\La$; if $u\notin\La_0$, this is (K3) for $J$-cores. So it has at least $an-k$ neighbours in $\Th$.
+
+(a) Suppose $s^x$ with $x\mapsto i$ is not a level map on $W^x\cup\{x\}$. Say the lowest level $m$ of $W^x$ is at most $i-4$; the other case is that the highest level is at least $i+4$, and it is dual. The levels of $W^x$ are at most $m+3$, and $x$ has neighbours in $\Th$ of level $i-1$ or $i+1$. So $i=m+4$, and the neighbours of $x$ that are standard for $i$ are all in $\Th_{m+3}$. The element $u\in W^x$ of lowest level that was fixed with $x$ is in $Y_J$ or not in $\La_0$. So it has at least $an-k$ neighbours in $\Th$, all in $\Th_{m+1}$. As $\Th_{m+1}$ and $\Th_{m+3}$ are in the same side, $|\Th_{m+3}|\le\mu-an+k$, and the weight for $x$ is at most $2^{hn}r^{\mu-an+k}$.
+
+(b) Suppose it is a level map. As $x$ has at least $an$ neighbours in $W^x$, there is the partner $y=y_{x,i}\in W^x$. It is in $Y_J$ or not in $\La_0$, so $y\in V$, and $y$ has at least $an-k\ge\frac a2n$ neighbours in $\Th$, all standard. By Lemma~\ref{conf}, applied to $\Th$ and to $s^x$ with $x\mapsto i$, the level of $y$ has the parity of $i$, and no neighbour of $x$ in $\Th$ that is standard for $i$ is a neighbour of $y$. We say that $x$ is \emph{paired} with $y$.
+
+\emph{$v=x\in\Delta'$.} There is $y\in\Delta'$ such that $\{x,y\}$ is poor. Its level has the parity of $i=s(x)$, both have at least $an$ neighbours in $\La$ because $\Delta'\subset Y$ has no low elements, and $y$ has at least $an-k$ neighbours in $\Th$. The common neighbours of $x$ and $y$ in $\Th$ are fewer than $K$. We say again that $x$ is paired with $y$.
+
+\emph{Paired elements.} Fix for each $v\in X\cup\Delta'$ which of the cases occurs, the number $i$, and for the paired elements the map $x\mapsto y$, which goes into $V$. These are $2^{O(k\log n)}$ choices. By the remark on maps in Section~\ref{conv} at least a third of the paired elements form a set $I$ such that no $x\in I$ is paired with an element of $I$. First choose the edges inside $V$ and the edges between $V\sm I$ and $\Th$. Then for $x\in I$ the set $N(y)\cap\Th$ is known. It has at least $an-k$ elements and lies in the same side as $R_i$, so $|R_i\sm N(y)|\le\mu-an+k$. The neighbours of $x$ that are standard for $i$ are in $R_i$, and fewer than $K$ of them are in $N(y)$. So the weight for $x$ is at most $2^{hn}\,n^K(1+\delta)^K\,r^{\mu-an+k}$.
+
+\emph{Together.} The elements with a better bound are those of $D$ and $D'$, the elements of $X$ that are not paired, and those of $I$. Their number is at least $\frac13(|X|+|D|+|\Delta'|+|D'|)\ge\frac k{30}$ by (\ref{k}). For each of them the bound is at most $2^{hn}r^\mu2^{-\frac a2n}$ for large $n$, since $k\le3\eta_3n$ and $r^\mu\ge2^{0.48n}$. For the other elements it is $2^{hn}r^\mu$. So the inner sum is at most
+\[r^{\mu k}\,2^{\left(h+2.4\eta_3+o(1)-\frac a{60}\right)kn}\le r^{\mu k}\,2^{-\frac a{90}kn},\]
+because $h+2.4\eta_3<\frac a{180}=\frac a{60}-\frac a{90}$.\end{proof}
+
+\begin{lemma}\label{levsum} There is an absolute constant $C$ such that for $0\le k\le\frac n{10}$, $|\Th|=n-k$ and $1.95\le q\le2.05$
+\[\sum_{t:\Th\to\{0,1,2,3\}}q^{|E_t|+\mu_tk}\le C\,2^{3n/2}q^{n^2/4},\]
+where $\mu_t$ is the size of the larger side of $\Th$ with respect to $t$.\end{lemma}
+\begin{proof} Let $P$ and $Q$ be the even and the odd levels, $M=\max(|P|,|Q|)$ and $M'=\min(|P|,|Q|)$, so $M+M'=n-k$. By (\ref{Es}) $|E_t|+\mu_tk=MM'+Mk-|\Th_0||\Th_3|=M(n-M)-|\Th_0||\Th_3|$. If $M'<0.2n$, then $M>0.7n$ and $M(n-M)\le0.21n^2$. The sum over these $t$ is at most $4^nq^{0.21n^2}$, which is at most $C2^{3n/2}q^{n^2/4}$.
+
+Let $M'\ge0.2n$. For given $P,Q$ the sum over $\Th_0\subset P$ and $\Th_3\subset Q$ is $\sum_{l}\binom{|P|}l(1+q^{-l})^{|Q|}$, $l=|\Th_0|$. The term $l=0$ is $2^{|Q|}$. The terms with $1\le l\le\log^2n$ are together at most $n^{\log^2n}(1+\frac1q)^{|Q|}\le n^{\log^2n}1.52^{|Q|}\le C2^{|Q|}$, as $|Q|\ge0.2n$. For $l>\log^2n$ we have $(1+q^{-l})^{|Q|}\le C$, and these terms are together at most $C2^{|P|}$. So the sum is at most $C2^M$, with a new $C$. There are at most $2\cdot2^{n-k}$ choices of $P,Q$ for a given $M$. Write $M=\frac n2+j$; then $M(n-M)=\frac{n^2}4-j^2$, and the sum over all $t$ is at most $2C\,2^n\sum_j2^{n/2+j}q^{n^2/4-j^2}$, where $j$ runs over a translate of $\mathbb Z$. This is at most $C2^{3n/2}q^{n^2/4}$ with another absolute $C$.\end{proof}
+
+\noindent\textbf{All terms with $k\ge1$.} Let $1\le k\le3\eta_3n$ and $|V|=k$. Given $V$ and the restriction $t=s|_\Th:\Th\to\{0,1,2,3\}$ of the representative, there are at most $4^k$ possibilities for $s$ on $V\cap\La$ and at most $6^k$ for $X,D,Y,D',\Delta',\Delta$ (each element of $V$ is in $X$, $D$, $D'$, $\Delta$, $\Delta'\sm\Delta$ or $Y\sm\Delta'$). There are at most $n^k$ sets $V$. By (\ref{term}), Lemma~\ref{gain} and Lemma~\ref{levsum} the sum of all remaining terms with $k\ge1$ is at most
+\[\sum_{k\ge1}(24n)^k\,2^kn^k\,2^{3C_K\delta kn}\,2^{-gkn}\,C\,2^{3n/2}q^{n^2/4}\le2^{-gn/2}\,2^{3n/2}q^{n^2/4}\]
+for large $n$, since $3C_K\delta\le\frac g4$. The bound for the sum is dominated by $k=1$.
+
+\medskip\noindent\textbf{The term $k=0$.} Here $X=D=\Delta=\Delta'=D'=Y=\emptyset$, $J=\emptyset$, $\La_0=\Th=[n]$. For every class $s$ of level maps on $[n]$ the pair $(s,[n])$ is a $J$-core for $J=\emptyset$, so $\tilde\psi(\emptyset)=1$. Also $\Fr(\emptyset,s)=E_s$, and $\omega_{\emptyset,\emptyset}=1$. So the contribution is
+\[M_n(z)=\sum_s(1+z)^{|E_s|},\]
+where $s$ runs over the classes of level maps on $[n]$. We have shown, for large $n$,
+\begin{equation}\label{ZM}|Z_n(z,w)-M_n(z)|\le2^{-gn/2}\,2^{3n/2}q^{n^2/4}+2^{-\gamma n^2/5}|T_n(z)|.\end{equation}
+
+\section{The main term and the end of the proof}\label{mainterm}
+\begin{lemma}\label{Tn} For $|z-1|\le\delta$, $\delta$ smaller than an absolute constant, and $n$ large
+\[|T_n(z)|=\Theta(1)\binom n{\lfloor n/2\rfloor}2^{\lceil n/2\rceil}q^{\lfloor n^2/4\rfloor},\qquad|M_n(z)-T_n(z)|\le2^{-n/300}|T_n(z)| .\]\end{lemma}
+\begin{proof} Let $p=\lfloor\frac n2\rfloor$ and $m=p+j$. Then $m(n-m)=\lfloor\frac{n^2}4\rfloor-e(j)$ with $e(j)=j^2$ for even and $e(j)=j^2-j$ for odd $n$; in both cases $e(j)\ge0$. So
+\[T_n(z)=(1+z)^{\lfloor n^2/4\rfloor}\binom np2^{n-p}\,\Sigma_n,\qquad\Sigma_n=\sum_j\frac{\binom n{p+j}}{\binom np}\,2^{-j}(1+z)^{-e(j)} .\]
+The quotient of the binomial coefficients is in $[0,1]$. So $|\Sigma_n|\le\sum_j2^{-j}1.9^{-e(j)}\le C$, and there is an absolute $j_0$ such that the terms with $|j|>j_0$ have together modulus at most $\frac18$. For $|j|\le j_0$ the argument of the term is at most $e(j)|\arg(1+z)|\le(j_0^2+j_0)\delta\le\frac\pi3$, so its real part is not negative. The term $j=0$ is $1$. Hence $|\Sigma_n|\ge\frac78$. This is the first statement.
+
+$T_n(z)$ is the sum of $(1+z)^{|E_s|}$ over all maps $s:[n]\to\{1,2,3\}$, since such a map with $m$ elements of level $2$ has $|E_s|=m(n-m)$. Each class of level maps has exactly one representative with lowest level $0$; if the highest level is at most $2$, add $1$ to get a map to $\{1,2,3\}$ with lowest level $1$. So
+\begin{equation}\label{MT}M_n(z)-T_n(z)=\sum_{\substack{s:[n]\to\{0,1,2,3\}\\\text{levels 0 and 3 occur}}}(1+z)^{|E_s|}-\sum_{s:[n]\to\{2,3\}}(1+z)^{|E_s|}.\end{equation}
+The second sum is at most $2^nq^{n^2/4}$ in modulus. In the first let $|P|=\frac n2+j$, $|Q|=\frac n2-j$ for the even and the odd levels. The terms with $|j|>2\sqrt n$ are together at most $4^nq^{n^2/4-4n}$. For $|j|\le2\sqrt n$ and given $P,Q$ the sum over the non-empty $\Th_0\subset P$, $\Th_3\subset Q$ of $q^{-|\Th_0||\Th_3|}$ is at most
+\[\sum_{1\le l\le0.02|P|}\binom{|P|}l\Bigl(1+\frac1q\Bigr)^{|Q|}+\sum_{l>0.02|P|}\binom{|P|}l2|Q|q^{-l}\le2^{0.39n}+2^{n/2-0.009n}.\]
+Here we used $(1+x)^{|Q|}-1\le2|Q|x$ for $|Q|x\le1$, $\Ent(0.02)\le0.142$ and $\log(1+\frac1q)\le0.6$. So the first sum in (\ref{MT}) is at most $2^{n}2^{0.492n}q^{n^2/4}$ for large $n$. As $\binom np2^{n-p}\ge\frac{2^{3n/2}}{2n}$, the second statement follows.\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}] By (\ref{ZM}) and Lemma~\ref{Tn}, $|Z_n-T_n|$ is at most $|T_n|$ times
+\[O(\sqrt n)\,2^{-gn/2}+2^{-n/300}+2^{-\gamma n^2/5},\]
+and $\frac g2=2.5\cdot10^{-5}$. This is at most $2^{-cn}$ with $c=10^{-5}$ for large $n$. The formula for $|T_n|$ is Lemma~\ref{Tn} with $\binom n{\lfloor n/2\rfloor}=\Theta(1)n^{-1/2}2^n$.\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{expo}] Put $z=e^{ibc_0}$, $w_j=e^{ibc_j}$. Then $Z_n(b)=Z_n(z,w)$ and $|e^{ibc_j}-1|\le|bc_j|$. So Theorem~\ref{main} applies for $|b|\le b_0$ if $b_0\max_j|c_j|\le\delta$, and for $K\le4$, since $|z|=1$, already if $b_0\max_j|c_j|\le3\cdot10^{-28}$, and $|1+z|=2|\cos\frac{bc_0}2|$. For integer $c_j$ both $Z_n(b)$ and $|1+e^{ibc_0}|$ have period $2\pi$. For the last statement take $\varphi\le b_0$ with $\frac14\log|1+e^{ibc_0}|\ge\frac14-\frac\eta2$ for $|b|\le\varphi$.\end{proof}
+\begin{proof}[Proof of Corollary~\ref{zeros}] $|Z_n|\ge\frac12|T_n|>0$. The other statements follow from the formula for $|T_n|$.\end{proof}
+\begin{proof}[Proof of Corollary~\ref{three}] An order $P$ with diagram $H$ is a regular three-layer order if and only if there is a level map $s$ on $[n]$ with values in three consecutive integers such that all edges of $H$ are standard and every element has at least $an$ neighbours. Then $(s,[n])$ is a core of $H$, because (K1) and (K4) are empty. So for $H\notin\Ex$ the class of $s$ is unique. Hence the sum over the regular three-layer orders is, up to a term of modulus at most $2^{-\gamma n^2/5}|T_n(z)|$,
+\[\sum_s\ \sum_{\substack{S\subset E_s\\\text{typical}}}z^{|S|}\omega(S),\]
+where $s$ runs over the classes with at most three consecutive levels; every $S\subset E_s$ is in $\cD_n$ by Lemma~\ref{cubes} with $J=\emptyset$. This is the part $X=\emptyset$ of (\ref{sum1}), (\ref{cubesum}) for these $s$; note that $X=\emptyset$ forces $D=\emptyset$ if $\tilde\psi(J)\ne0$, because of (K3). Treat it as in Section~\ref{est}. The bounds given there are bounds for sums of absolute values over $s$, so they also hold for a part of the classes. The terms with $\Delta'\cup D'\ne\emptyset$ and the errors contribute at most $2^{-cn}|T_n(z)|$, and the remaining term is the sum of $(1+z)^{|E_s|}$ over these classes. By the proof of Lemma~\ref{Tn} it differs from $T_n(z)$ by at most $2^nq^{n^2/4}$. So the sum over the regular three-layer orders is $T_n(z)(1+O(2^{-cn}))$. Subtract this from $Z_n(b)$ and use Theorem~\ref{main}.\end{proof}
+
+\section{Limits of the method, and open questions}\label{open}
+\emph{Why the range is so small.} The chain of constants goes down from $a$ to $\eta_0=10^{-25}$ in six steps, and in the proof of Lemma~\ref{exc} further to $\kappa$ and $\tau=\kappa^2/200$. For complex $z$ the loss $2^{0.6\delta n^2}$ for the neglected diagrams has to be smaller than the gain $2^{-0.24\tau n^2}$ of that lemma; for $|z|=1$ the loss is only $2^{0.05\theta^2n^2}$, and the range is of the order $\sqrt\tau$. For $K\le4$ all other conditions together would allow $\delta$ of the order $10^{-26}$. So a better version of Lemma~\ref{exc} would be the first step towards a larger range, but not the last one.
+
+\emph{Zeros of $T_n$.} The proof of Lemma~\ref{Tn} is only for small $\delta$, but $T_n$ itself has no zeros near $z=1$. With $u=1+z$ and $|u|>1$, $\Sigma_n$ tends to $\sum_j2^{-j}u^{-j^2}$ for even and to $\sum_j2^{-j}u^{-j^2+j}$ for odd $n$. By Jacobi's product formula the zeros of these functions in $|u|>1$ are the $u$ with $u^x=-2$, where $x$ is odd and positive for even $n$, and even and positive for odd $n$. All of them have distance more than $0.98$ from $u=2$. In floating-point arithmetic, $T_n$ has no zero with $|z-1|<0.9$ for $2\le n\le60$.
+
+\emph{Where the main term must change.} The following is a heuristic remark, not a theorem. In a three-layer diagram with a middle layer of $\frac n2$ elements, add one link from a bottom element to a top element. It is allowed only if the two have no common neighbour in the middle layer. So it replaces, for each middle element, the factor $(1+z)^2$ by $1+2z$, and has relative size about $\frac{n^2}{16}|z|\,\bigl|\frac{1+2z}{(1+z)^2}\bigr|^{n/2}$. At $z=1$ this is $\frac{n^2}{16}(\frac34)^{n/2}$. On the circle $|z|=1$ the base reaches $1$ at the angle $\theta$ with $4\cos^2\theta+4\cos\theta=1$, that is $\theta=78.05^\circ$. So $T_n$ alone should not be expected to be the main term beyond this angle, although $|1+z|>1$ up to $120^\circ$. For $\theta$ between $0$ and $78^\circ$ we know no obstacle, but nothing beyond the tiny range of Theorem~\ref{main} is proved.
+
+\begin{enumerate}\itemsep0pt
+\item Is $h(b)=\frac14\log|1+e^{ibc_0}|$ for all $|bc_0|$ up to an angle that one can see, for example $1^\circ$?
+\item What is the size of the sum at the couplings where layered orders are suppressed, and at $b=\pi$?
+\item Extend the theorem to isomorphism classes, to naturally labelled orders and to smeared actions.
+\item Give an explicit $n_0$, at least for $z=1$.
+\end{enumerate}
+
+\section*{Programs and checks}
+The programs at
+\begin{center}\texttt{https://github.com/arhancanli/quantavane-causal-set-near-zero-coupling}\end{center}
+(folder \texttt{programs}) test the exact statements on small cases. Lemmas~\ref{levels} and \ref{cubes} are tested for all $219$ diagrams with $n=4$ and all $4231$ with $n=5$, with a random choice of the sets $W$ for $n=5$; Lemma~\ref{exact} and formula (\ref{cubesum}) for all diagrams with $n=4$ and small thresholds in place of $an$ and $\eta_0n$; the classification of pairs in Lemma~\ref{shortl} on random diagrams with $13$ to $16$ points, except for case (6), which needs quasi-randomness; Lemmas~\ref{conf} and \ref{att} with complete levels. A second program treats $T_n$: its zeros, the comparison with the sum of Kleitman and Rothschild, Lemma~\ref{levsum}, Lemma~\ref{Tn} and the numbers in Section 1. A third program checks the table of constants and every numerical inequality between constants that the proof uses, and the resulting range in $b$ and $\ell$.
+The numbers of orders for $n\le11$ come from the programs of \cite{CanB}, those for $12\le n\le18$ from the literature \cite{BM,OEIS}. The estimates for large $n$, in Lemmas~\ref{exc} and \ref{gain} and in Section~\ref{absolute}, cannot be tested by computation at any size that can be reached. The proofs do not depend on the programs. The theorems of this paper are not yet formalised.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{BMS} J.~Balogh, R.~Morris, W.~Samotij, The method of hypergraph containers, Proc.\ ICM 2018, arXiv:1801.04584, Theorem 2.1.
+\bibitem{BD} D.~M.~T.~Benincasa, F.~Dowker, The scalar curvature of a causal set, Phys.\ Rev.\ Lett.\ 104 (2010) 181301, arXiv:1001.2725.
+\bibitem{BPS} G.~Brightwell, H.~J.~Pr\"omel, A.~Steger, The average number of linear extensions of a partial order, J.\ Combin.\ Theory Ser.\ A 73 (1996) 193--206.
+\bibitem{BM} G.~Brinkmann, B.~D.~McKay, Posets on up to 16 points, Order 19 (2002) 147--179.
+\bibitem{CanA} A.~Canli, The path sum over all causal sets is smaller than the number of causal sets by a factor $2^{-cn^2}$, preprint, December 2026, \texttt{https://github.com/arhancanli/quantavane-causal-set-sum}.
+\bibitem{CanB} A.~Canli, Lower bounds for the path sum over causal sets, preprint, version 1.2, December 2026, \texttt{https://github.com/arhancanli/quantavane-causal-set-lower-bound}.
+\bibitem{C} S.~Carlip, Causal sets and an emerging continuum, arXiv:2405.14059.
+\bibitem{CCS1} P.~Carlip, S.~Carlip, S.~Surya, Path integral suppression of badly behaved causal sets, arXiv:2209.00327.
+\bibitem{CCS2} P.~Carlip, S.~Carlip, S.~Surya, The Einstein--Hilbert action for entropically dominant causal sets, arXiv:2311.18238.
+\bibitem{Dhar} D.~Dhar, Entropy and phase transitions in partially ordered sets, J.\ Math.\ Phys.\ 19 (1978) 1711--1713.
+\bibitem{DG} F.~Dowker, L.~Glaser, Causal set d'Alembertians for various dimensions, Class.\ Quantum Grav.\ 30 (2013) 195016, arXiv:1305.2588.
+\bibitem{EFR} P.~Erd\H{o}s, P.~Frankl, V.~R\"odl, The asymptotic number of graphs not containing a fixed subgraph and a problem for hypergraphs having no exponent, Graphs Combin.\ 2 (1986) 113--121.
+\bibitem{GK} P.~Gao, A.~Kumar, The dimension of sparse and co-sparse random graph orders, arXiv:2504.19029.
+\bibitem{HRSS} J.~Henson, D.~Rideout, R.~D.~Sorkin, S.~Surya, Onset of the asymptotic regime for finite orders, arXiv:1504.05902.
+\bibitem{KR} D.~J.~Kleitman, B.~L.~Rothschild, Asymptotic enumeration of partial orders on a finite set, Trans.\ Amer.\ Math.\ Soc.\ 205 (1975) 205--220.
+\bibitem{LC} S.~Loomis, S.~Carlip, Suppression of non-manifold-like sets in the causal set path integral, arXiv:1709.00064.
+\bibitem{MSS} A.~Mathur, A.~A.~Singh, S.~Surya, Entropy and the link action in the causal set path-sum, arXiv:2009.07623.
+\bibitem{OEIS} The On-Line Encyclopedia of Integer Sequences, sequence A001035 (numbers of labelled partial orders).
+\bibitem{Pro} H.~J.~Pr\"omel, Aspects of asymptotic graph theory, 15th S\'eminaire Lotharingien, Publ.\ I.R.M.A.\ Strasbourg 340/S-15 (1987) 89--95.
+\bibitem{PST} H.~J.~Pr\"omel, A.~Steger, A.~Taraz, Phase transitions in the evolution of partial orders, J.\ Combin.\ Theory Ser.\ A 94 (2001) 230--275.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,31 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Constants of the proof
+        run: |
+          python3 check_constants.py | tee out.txt
+          test "$(tail -n 1 out.txt)" = "ALL CHECKS PASSED"
+      - name: Main term
+        run: |
+          python3 check_main_term.py | tee out.txt
+          test "$(tail -n 1 out.txt)" = "ALL CHECKS PASSED"
+      - name: Structural lemmas on small cases
+        run: |
+          python3 check_lemmas.py | tee out.txt
+          test "$(tail -n 1 out.txt)" = "ALL CHECKS PASSED"
