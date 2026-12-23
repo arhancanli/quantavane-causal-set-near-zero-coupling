@@ -2,6 +2,7 @@ import QGCWsMain
 import QGCKThm
 import QGCDStatements
 import QGCEStatements
+import QGCUStatements
 /-! Prints the definitions, the main statements and the axioms they use. -/
 #print QGCW.Z
 #print QGCW.T
@@ -58,3 +59,15 @@ import QGCEStatements
 #print axioms IntervalAction.d2_limit
 #check @IntervalAction.d4_limit
 #print axioms IntervalAction.d4_limit
+#check @OrderClasses.classTotal_aut
+#print axioms OrderClasses.classTotal_aut
+#check @OrderClasses.classes
+#print axioms OrderClasses.classes
+#check @OrderClasses.classes_ne_zero
+#print axioms OrderClasses.classes_ne_zero
+#check @OrderClasses.classes_limit
+#print axioms OrderClasses.classes_limit
+#check @OrderClasses.classes_actions
+#print axioms OrderClasses.classes_actions
+#check @OrderClasses.classes_actions_limit
+#print axioms OrderClasses.classes_actions_limit
