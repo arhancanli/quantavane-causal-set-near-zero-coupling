@@ -8,9 +8,9 @@ open scoped Classical
 noncomputable section
 
 set_option maxHeartbeats 1000000 in
-/-- **The theorem on diagrams**, every `K`: weight `z^|H| om w H`. -/
-theorem mainG (K : ℕ) : ∃ δ : ℝ, 0 < δ ∧ ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, ∀ (w : ℕ → ℂ), Wt K δ w → ∀ z : ℂ, ‖z - 1‖ ≤ δ →
-    ‖∑ H ∈ diags n, z ^ H.card * om w H - T n z‖ ≤ (2 : ℝ) ^ (-(c * (n : ℝ))) * ‖T n z‖ := by
+/-- **The theorem on diagrams**, every `K`: weight `z^|H| om w H`, with the constant `c = 1/10000` for every `K`. -/
+theorem mainG_c (K : ℕ) : ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop, ∀ (w : ℕ → ℂ), Wt K δ w → ∀ z : ℂ, ‖z - 1‖ ≤ δ →
+    ‖∑ H ∈ diags n, z ^ H.card * om w H - T n z‖ ≤ (2 : ℝ) ^ (-(1 / 10000 * (n : ℝ))) * ‖T n z‖ := by
   obtain ⟨cl, hcl, ε, hε, hε1, hl⟩ := low_partK K
   obtain ⟨δ0, hδ0, hδ1, hδ2⟩ := lam_ex K (lt_min hε (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num)) ((min_le_left _ _).trans (hε1.trans (by norm_num)))
   obtain ⟨ce, hce, hexc⟩ := exc_few (show (0 : ℝ) < 1 / (2 * 10 ^ 22) by norm_num) (by norm_num)
@@ -36,7 +36,7 @@ theorem mainG (K : ℕ) : ∃ δ : ℝ, 0 < δ ∧ ∃ c : ℝ, 0 < c ∧ ∀ᶠ
     exact mul_le_mul (pow_le_pow_left₀ (by linarith) (by linarith) 2) (by linarith) (by positivity) (by positivity)
   have d7 : (1 + δ) ^ 2 * (1 + 4 ^ (K * K) * δ) ≤ 1 + ε := d6.trans (by linarith [min_le_left ε (1 / 10 ^ 6 : ℝ)])
   have d8 : (1 + δ) ^ 2 * (1 + 4 ^ (K * K) * δ) ≤ 1 + 1 / 10 ^ 6 := d6.trans (by linarith [min_le_right ε (1 / 10 ^ 6 : ℝ)])
-  refine ⟨δ, d0, 1 / 10000, by norm_num, ?_⟩
+  refine ⟨δ, d0, ?_⟩
   have ev : ∀ c : ℝ, 0 < c → ∀ᶠ n : ℕ in atTop, (2 : ℝ) ^ (-(c * (n : ℝ) ^ 2)) ≤ (2 : ℝ) ^ (-((n : ℝ) / 9000)) := fun c hc => by
     filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop (1 / c)] with n hn
     refine Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_
@@ -177,5 +177,11 @@ theorem mainG (K : ℕ) : ∃ δ : ℝ, 0 < δ ∧ ∃ c : ℝ, 0 < c ∧ ∀ᶠ
 
 
 end
+/-- The same with an unspecified constant `c > 0`. -/
+theorem mainG (K : ℕ) : ∃ δ : ℝ, 0 < δ ∧ ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, ∀ (w : ℕ → ℂ), Wt K δ w → ∀ z : ℂ, ‖z - 1‖ ≤ δ →
+    ‖∑ H ∈ diags n, z ^ H.card * om w H - T n z‖ ≤ (2 : ℝ) ^ (-(c * (n : ℝ))) * ‖T n z‖ := by
+  obtain ⟨δ, hδ, h⟩ := mainG_c K
+  exact ⟨δ, hδ, 1 / 10000, by norm_num, h⟩
+
 end QGCW
 #print axioms QGCW.mainG

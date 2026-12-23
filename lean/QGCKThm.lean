@@ -65,6 +65,14 @@ theorem mainK (K : ℕ) : ∃ δ : ℝ, 0 < δ ∧ ∃ c : ℝ, 0 < c ∧ ∀ᶠ
   filter_upwards [h] with n h1 z hz w hw
   rw [Zw_eq]; exact h1 _ (cut_wt hδ.le hw) z hz
 
+/-- **Theorem 1 of the paper, every `K`**, with the same constant `c = 1/10000` for every `K`. -/
+theorem mainK_c (K : ℕ) : ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop, ∀ z : ℂ, ‖z - 1‖ ≤ δ → ∀ w : ℕ → ℂ,
+    (∀ j, 1 ≤ j → j < K → ‖w j‖ = 1 ∧ ‖w j - 1‖ ≤ δ) → ‖Zw K n z w - T n z‖ ≤ (2 : ℝ) ^ (-(1 / 10000 * (n : ℝ))) * ‖T n z‖ := by
+  obtain ⟨δ, hδ, h⟩ := mainG_c K
+  refine ⟨δ, hδ, ?_⟩
+  filter_upwards [h] with n h1 z hz w hw
+  rw [Zw_eq]; exact h1 _ (cut_wt hδ.le hw) z hz
+
 /-- No zeros of `Z_n(z, w)` near `z = w = 1`. -/
 theorem no_zerosK (K : ℕ) : ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop, ∀ z : ℂ, ‖z - 1‖ ≤ δ → ∀ w : ℕ → ℂ,
     (∀ j, 1 ≤ j → j < K → ‖w j‖ = 1 ∧ ‖w j - 1‖ ≤ δ) → Zw K n z w ≠ 0 := by
@@ -201,3 +209,5 @@ end QGCW
 #print axioms QGCW.size_act
 #print axioms QGCW.limit_d2
 #print axioms QGCW.limit_d4
+#print axioms QGCW.mainK_c
+#print axioms QGCW.act_main

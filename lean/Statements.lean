@@ -34,3 +34,7 @@ import QGCKThm
 #print axioms QGCW.size_act
 #print axioms QGCW.limit_d2
 #print axioms QGCW.limit_d4
+#check @QGCW.mainK_c
+#print axioms QGCW.mainK_c
+#check @QGCW.act_main
+#print axioms QGCW.act_main

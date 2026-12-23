@@ -9,7 +9,7 @@
 \emergencystretch=1.5em
 \title{Three-layer orders dominate\\the causal set path sum near zero coupling}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.1, 23 December 2026}
+\date{Preprint, version 1.2, 23 December 2026}
 \begin{document}
 \maketitle
 
@@ -19,7 +19,7 @@ We prove that there is a neighbourhood of $b=0$ in which, for \emph{every} real 
 The sum over all orders that are not regular three-layer orders is at most $2^{-cn}|Z_n(b)|$ in modulus, and $Z_n$, as a function of a complex weight per link, has no zero near $1$.
 
 This is an existence theorem. The neighbourhood that the proof gives is extremely small: $|b|\le3\cdot10^{-28}$ for the link action, and in $d=4$, where $b=\frac4{\sqrt6}(\ell/\ell_p)^2$, discreteness lengths $\ell$ below about $3\cdot10^{-15}$ Planck lengths (and equally small neighbourhoods of the points $b\in2\pi\mathbb Z$, where the phases repeat).
-The theorem says nothing about couplings of physical interest: apart from these tiny neighbourhoods nothing is proved for $b$ of order one, for $\ell$ near the Planck length, or for the couplings at which layered orders are known to be suppressed. In the range that is covered, the sum is large, not small, and orders that look like a spacetime do not dominate it. The proof is written out in full. For the link action the theorem is also proved in Lean~4, there with a range that is not explicit. The paper has not been peer reviewed.
+The theorem says nothing about couplings of physical interest: apart from these tiny neighbourhoods nothing is proved for $b$ of order one, for $\ell$ near the Planck length, or for the couplings at which layered orders are known to be suppressed. In the range that is covered, the sum is large, not small, and orders that look like a spacetime do not dominate it. The proof is written out in full. The theorem, and the growth rate for the link action and for $d=2$ and $d=4$, are also proved in Lean~4, there with a range that is not explicit. The paper has not been peer reviewed.
 \end{abstract}
 
 \section{Result and scope}
@@ -486,15 +486,19 @@ where $s$ runs over the classes with at most three consecutive levels; every $S\
 The programs at
 \begin{center}\texttt{https://github.com/arhancanli/quantavane-causal-set-near-zero-coupling}\end{center}
 (folder \texttt{programs}) test the exact statements on small cases. Lemmas~\ref{levels} and \ref{cubes} are tested for all $219$ diagrams with $n=4$ and all $4231$ with $n=5$, with a random choice of the sets $W$ for $n=5$; Lemma~\ref{exact} and formula (\ref{cubesum}) for all diagrams with $n=4$ and small thresholds in place of $an$ and $\eta_0n$; the classification of pairs in Lemma~\ref{shortl} on random diagrams with $13$ to $16$ points, except for case (6), which needs quasi-randomness; Lemmas~\ref{conf} and \ref{att} with complete levels. A second program treats $T_n$: its zeros, the comparison with the sum of Kleitman and Rothschild, Lemma~\ref{levsum}, Lemma~\ref{Tn} and the numbers in Section 1. A third program checks the table of constants and every numerical inequality between constants that the proof uses, and the resulting range in $b$ and $\ell$.
-The numbers of orders for $n\le11$ come from the programs of \cite{CanB}, those for $12\le n\le18$ from the literature \cite{BM,OEIS}. The estimates for large $n$, in Lemmas~\ref{exc} and \ref{gain} and in Section~\ref{absolute}, cannot be tested by computation at any size that can be reached. The proofs do not depend on the programs. The theorems of this paper are not yet formalised.
+The numbers of orders for $n\le11$ come from the programs of \cite{CanB}, those for $12\le n\le18$ from the literature \cite{BM,OEIS}. The estimates for large $n$, in Lemmas~\ref{exc} and \ref{gain} and in Section~\ref{absolute}, cannot be tested by computation at any size that can be reached. The proofs do not depend on the programs.
 
 \section*{Formal proof in Lean 4}
 \begin{sloppypar}
-For the link action, that is for $K=1$, Theorem~\ref{main} is formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib. Nothing is assumed, and the proof uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The statement is \texttt{QGCW.main}: there are $\delta>0$ and $c>0$ such that for all large $n$ and all complex $z$ with $|z-1|\le\delta$ one has $|Z_n(z)-T_n(z)|\le2^{-cn}|T_n(z)|$.
-Here $Z_n(z)=\sum_Pz^{N_0(P)}$ runs over all partial orders on $n$ labelled points, and $T_n$ is the sum in \eqref{ZT}. \texttt{QGCW.no\_zeros} is Corollary~\ref{zeros} for the link action: $Z_n(z)\ne0$ in this range. The quoted theorem on containers is proved there as well.
+For every $K\ge1$ the inequality of Theorem~\ref{main} and the size of $T_n$ are proved in Lean~4 (version 4.35.0) with the library Mathlib. Nothing is assumed, and the proofs use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-The formal proof follows Sections \ref{struct} to \ref{mainterm}, with one change: in the definition of a core the neighbours of an element are counted in the whole diagram and not only in $W$, which removes the set $D$. The constant is $c=10^{-4}$. The number $\delta$ is not explicit in Lean, so the range $5\cdot10^{-57}$, or $3\cdot10^{-28}$ for $|z|=1$, rests on the proof by hand.
-Not in Lean: the case $K\ge2$, which contains the actions in $d=2$ and $d=4$, the size of $T_n$ in Theorem~\ref{main}, and Corollaries~\ref{expo} and \ref{three}. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository.
+\texttt{QGCW.mainK\_c}: for every $K$ there is $\delta>0$ such that for all large $n$, all complex $z$ with $|z-1|\le\delta$ and all $w_j$ with $|w_j|=1$, $|w_j-1|\le\delta$ one has $|Z_n(z,w)-T_n(z)|\le2^{-cn}|T_n(z)|$ with $c=10^{-4}$. Here $Z_n(z,w)$ runs over all partial orders on $n$ labelled points, and $T_n$ is the sum in \eqref{ZT}. \texttt{QGCW.T\_theta} is the size of $T_n$, with the constants $\frac14$ and $112$, for all $n\ge1$ and $|z-1|\le\frac1{100}$.
+
+For every action $S=\sum_{j<K}c_jN_j$ with real $c_j$ there is $b_0>0$ such that for all real $|b|\le b_0$ the sum over all orders equals $T_n(e^{ibc_0})$ up to a relative error $2^{-cn}$ (\texttt{QGCW.act\_main}), and the growth formula and the limit of Corollary~\ref{expo} hold (\texttt{QGCW.size\_act}, \texttt{QGCW.limit\_act}). This includes the link action and the actions $N_0-2N_1+N_2$ and $N_0-9N_1+16N_2-8N_3$ for $d=2$ and $d=4$ (\texttt{QGCW.limit\_d2}, \texttt{QGCW.limit\_d4}). That $Z_n(z,w)$ has no zero near $z=w=1$ for large $n$ is \texttt{QGCW.no\_zerosK}. The quoted theorem on containers is proved there as well.
+
+The formal proof follows Sections \ref{struct} to \ref{mainterm}, with small changes: in the definition of a core the neighbours of an element are counted in the whole diagram and not only in $W$, which removes the set $D$, and for $K\ge2$ the expansion of the weights $w_j$ is organised in a simpler way.
+
+\emph{Not in Lean.} The numbers $\delta$, $b_0$ and $n_0$ are not explicit in Lean, so the ranges $5\cdot10^{-57}$ and $3\cdot10^{-28}$ and the lengths derived from them rest on the proof by hand. Corollary~\ref{three}, on the orders that are not regular three-layer orders, is not in Lean. The statements for $b$ near $2\pi\mathbb Z$, the bound $2^{(1/4-\eta)n^2}$ and the second sentence of Corollary~\ref{zeros} for complex $z$ are not stated in Lean; they follow in a few lines from what is proved there. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository.
 \end{sloppypar}
 
 \section*{Use of AI tools}
