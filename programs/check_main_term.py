@@ -6,7 +6,7 @@
            the constant in the asymptotic formula
   part 2   zeros of T_n near z = 1 (winding numbers, floating point) and zeros of the limit
   part 3   the four-level sum M_n and the bound of Lemma 16, floating point
-  part 4   the exact sums Z_n(z) for n <= 11 and the numbers of orders for n <= 18 against T_n
+  part 4   the exact sums Z_n(z) for n <= 11 and the numbers of orders for n <= 18 and n = 22 against T_n
 
 Usage: python3 check_main_term.py       (reads link_polynomials.txt)      Last line: RESULT ALL CHECKS PASSED
 
@@ -136,6 +136,8 @@ def part3():
 ORDERS = [1, 1, 3, 19, 219, 4231, 130023, 6129859, 431723379, 44511042511, 6611065248783, 1396281677105899, 414864951055853499,
           171850728381587059351, 98484324257128207032183, 77567171020440688353049939, 83480529785490157813844256579,
           122152541250295322862941281269151, 241939392597201176602897820148085023]
+# n = 22: R. Ayala, arXiv:2612.23733 (15 December 2026)
+ORDERS_22 = 71555924581522336649448907874459537213444374743303
 
 
 def part4():
@@ -158,6 +160,10 @@ def part4():
             tests += 1
     print('part 4: table for n <= 5 recomputed; numbers of orders for n <= 18 pass %d congruences' % tests)
     print('        Z_n(1)/T_n(1):', ', '.join('n=%d: %.4g' % (n, ORDERS[n] / t_sum(n, 1)) for n in range(4, 19, 2)))
+    residues = [(ORDERS_22 - ORDERS[22 - p + 1]) % p for p in (5, 7, 11, 13, 17, 19)]
+    assert residues == [0] * 6
+    assert (ORDERS_22 + 1 - ORDERS[22 - 19 + 1]) % 19 != 0      # control: a changed number is rejected
+    print('        n=22: number of orders passes %d congruences, Z_n(1)/T_n(1): %.4g' % (len(residues), ORDERS_22 / t_sum(22, 1)))
     z = cmath.exp(.4j)
     vals = [abs(sum(c * z ** l for l, c in poly[n].items()) / t_sum(n, z)) for n in range(7, 12)]
     print('        |Z_n/T_n| at z = exp(0.4 i):', ', '.join('n=%d: %.3g' % v for v in zip(range(7, 12), vals)))

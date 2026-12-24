@@ -10,7 +10,7 @@
 \emergencystretch=1.5em
 \title{Three-layer orders dominate\\the causal set path sum near zero coupling}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 2.6, 23 December 2026}
+\date{Preprint, version 2.7, 24 December 2026}
 \begin{document}
 \maketitle
 
@@ -19,7 +19,7 @@ Let $Z_n(b)=\sum_Pe^{ibS(P)}$, summed over all partial orders $P$ on $n$ labelle
 
 For complex weights per link near $1$, and for actions with any finite number of terms, the statement for labelled orders holds in \emph{some} neighbourhood of zero coupling. This second theorem was the subject of version 1.2 of this paper and is proved in Lean~4. For the link action it is proved in Lean~4, in the full range $0.12$, that $Z_n(b)$ is equal to the three-layer sum up to a relative error $2^{-n/1000}$. That $Z_n(b)$ and $n!\,U_n(b)$ are equal to it up to a relative error $2^{-n/2000}$ is proved in Lean~4 for all three actions in the smaller range $\frac1{100}$. In these formal theorems $n_0$ is not explicit.
 
-Couplings of order one are not covered, and in $d=4$ neither are lengths $\ell$ near $\ell_p$. In the range that is covered, the sums are large, not small, and orders that look like a spacetime do not dominate them. Nothing about the theorems can be seen in the exact numbers of orders, which are known for $n\le18$. For the full range $0.12$ the statements for $d=2$ and $d=4$, for isomorphism classes, and on the orders that are not regular three-layer orders are not proved in Lean: they rest on the proofs given here in full, on one quoted theorem on triangle-free graphs, and on a quoted count of partial orders. The paper has not been peer reviewed.
+Couplings of order one are not covered, and in $d=4$ neither are lengths $\ell$ near $\ell_p$. In the range that is covered, the sums are large, not small, and orders that look like a spacetime do not dominate them. Nothing about the theorems can be seen in the exact numbers of orders, which are known for $n\le22$. For the full range $0.12$ the statements for $d=2$ and $d=4$, for isomorphism classes, and on the orders that are not regular three-layer orders are not proved in Lean: they rest on the proofs given here in full, on one quoted theorem on triangle-free graphs, and on a quoted count of partial orders. The paper has not been peer reviewed.
 \end{abstract}
 
 \section{Result and scope}\label{result}
@@ -67,7 +67,10 @@ So the two natural sums over causal sets, with the weight $1$ for each isomorphi
 
 \medskip\noindent\textbf{What is proved in Lean.} Theorem~\ref{main} and the growth rate in Corollary~\ref{expo}(b) are proved in Lean~4, with $\delta$ not explicit. For the link action, $K=1$, Theorem~\ref{explicit} is proved in Lean~4 in its full range, with a smaller error: there is $n_0$ such that for all $n\ge n_0$ and all real $b$ at distance at most $0.12$ from $2\pi\mathbb Z$ one has $|Z_n(e^{ib})-T_n(e^{ib})|\le2^{-n/1000}|T_n(e^{ib})|$. For these $b$ the limit of $n^{-2}\log|Z_n|$, and $Z_n\ne0$ for $n\ge n_0$, are proved there too. This is a second proof of the statement. It is not a check of Sections \ref{conv} to \ref{end}. For all $K\le4$ and \emph{all} $w_1,w_2,w_3$ of modulus $1$ a part of Theorem~\ref{explicit} is proved in Lean~4: there is $n_0$ such that for all $n\ge n_0$, all real $b$ at distance at most $\frac1{100}$ from $2\pi\mathbb Z$ and all these $w_j$ one has $|Z_n(e^{ib},w)-T_n(e^{ib})|\le2^{-n/700}|T_n(e^{ib})|$. This contains the actions for $d=2$ and $d=4$. For the link action the error in this smaller range is $2^{-n/400}$. For these $b$ the limit of $n^{-2}\log|Z_n|$, and $Z_n\ne0$ for $n\ge n_0$, are also proved there. For the same $b$ and $w_j$ the first inequality of Theorem~\ref{unl} on isomorphism classes is proved in Lean~4 as it stands, and the second one with the weaker error $2^{-n/1800}$ in place of $2^{-0.36n}$; the limit of $n^{-2}\log|U_n|$ and $U_n\ne0$ for $n\ge n_0$ are proved too. The formal proof for isomorphism classes is not the proof given in Section~\ref{classes}. The number $n_0$ is not explicit. In $d=4$ the range around $b=0$ consists of the lengths $\ell\le0.078\,\ell_p$, about $0.39\sqrt{\hbar G}$; this conversion is not part of the formal statement. The following is \emph{not} proved in Lean: between $\frac1{100}$ and $0.12$, Theorem~\ref{explicit} for $2\le K\le4$, that is also for $d=2$ and $d=4$, and Theorem~\ref{unl}, also for the link action; the exponent $0.36$ in Theorem~\ref{unl}; and the statement on the orders that are not regular three-layer orders. Their proofs are by hand, with two quoted results (Theorem~\ref{EFR}, itself proved in Lean, and the count of Kleitman and Rothschild), and the numerical constants are checked by programs. Details are in the last sections.
 
-\subsection*{What is new in version 2.6}
+\subsection*{What is new in version 2.7}
+Corrections to the case $z=1$, that is $b=0$. The exponentially small error term is known there; it is now credited to Brightwell, Pr\"omel and Steger \cite{BPS}, and the sharper expansion of Li \cite{Li} (19 December 2026) is cited. Versions up to 2.6 said that we did not know whether this error term was new, and that the numbers of orders are known for $n\le18$; they are known for $n\le22$ \cite{Ay}, and the table on small $n$ has a new column. The theorems, the proofs and the Lean files are those of version 2.5.
+
+\subsection*{What was new in version 2.6}
 Credit to the preprints \cite{Kan,An,Roz,Vi} on classes of layered orders. The theorems, the proofs and the Lean files are those of version 2.5.
 
 \subsection*{What was new in version 2.5}
@@ -124,19 +127,19 @@ The neighbourhoods of the other points of $2\pi\mathbb Z$ are covered too, becau
 
 (3) The limit is $n\to\infty$ at fixed $b$. This is not a continuum limit.
 
-(4) The theorems are not visible for $n$ within reach of exact computation, not even at $b=0$. From the exact numbers of orders \cite{BM,OEIS} one finds
-\begin{center}\begin{tabular}{r|rrrrrrrr}
-$n$&4&6&8&10&12&14&16&18\\\hline
-$|\Omega_n|/T_n(1)$&0.30&0.79&2.79&11.3&46.0&177&602&1744
+(4) The theorems are not visible for $n$ within reach of exact computation, not even at $b=0$. From the exact numbers of orders, for $n\le18$ from \cite{BM,OEIS} and for $n=22$ from Ayala \cite{Ay}, one finds
+\begin{center}\begin{tabular}{r|rrrrrrrrr}
+$n$&4&6&8&10&12&14&16&18&22\\\hline
+$|\Omega_n|/T_n(1)$&0.30&0.79&2.79&11.3&46.0&177&602&1744&7961
 \end{tabular}\end{center}
-The ratio tends to $1$, but at $n=18$ it still grows; the factor from $n-2$ to $n$ falls from $4.1$ at $n=12$ to $2.9$ at $n=18$. At $z=e^{0.4i}$ the ratio $|Z_n/T_n|$ for the link action is $1.66,3.34,6.96,14.8,31.6$ for $n=7,\dots,11$. So these numbers neither support nor contradict the theorems. A rough count of the most frequent defects at $z=1$ (one additional link inside a layer or from the bottom to the top layer, allowed only if its ends have no common neighbour) gives a relative size of about $\frac7{16}n^2(\frac34)^{n/2}$, which falls below $1$ only near $n=50$. For naturally labelled orders and $b=0$ the simulations of Henson, Rideout, Sorkin and Surya \cite{HRSS} show the approach to three layers from about $n=40$ on, and not completed at $n=85$.
+The ratio tends to $1$, but at $n=22$ it still grows; the factor from $n-2$ to $n$ falls from $4.1$ at $n=12$ to $2.9$ at $n=18$, and from $n=18$ to $n=22$ it is $4.6$, on average $2.1$ for each step of two. At $z=e^{0.4i}$ the ratio $|Z_n/T_n|$ for the link action is $1.66,3.34,6.96,14.8,31.6$ for $n=7,\dots,11$. So these numbers neither support nor contradict the theorems. A rough count of the most frequent defects at $z=1$ (one additional link inside a layer or from the bottom to the top layer, allowed only if its ends have no common neighbour) gives a relative size of about $\frac7{16}n^2(\frac34)^{n/2}$, which falls below $1$ only near $n=50$. The rate $(\frac34)^{n/2}$ is the true one: by Li \cite[Theorem~1.1]{Li}, $|\Omega_n|-T_n(1)$ is asymptotically equal to $n(n+1)\sum_a\binom{n-1}a3^a2^{a(n-1-a)}$. For naturally labelled orders and $b=0$ the simulations of Henson, Rideout, Sorkin and Surya \cite{HRSS} show the approach to three layers from about $n=40$ on, and not completed at $n=85$.
 
 \subsection*{The case $z=1$}
 For $z=w_j=1$ the theorems say $|\Omega_n|=(1+O(2^{-cn}))\,T_n(1)$. This is the theorem of Kleitman and Rothschild with another error term. With $i$ and $j$ for the sizes of the bottom and of the middle layer their theorem can be written as
 \[|\Omega_n|=\Bigl(1+O\bigl(\tfrac1n\bigr)\Bigr)\sum_{i=1}^n\sum_{j=1}^{n-i}\binom ni\binom{n-i}j(2^i-1)^j(2^j-1)^{n-i-j}.\]
 (In \cite[p.~91]{Pro} the last factor is printed as $(2^i-1)^{n-i-j}$; there $i$ can be read as the size of the middle layer. The two double sums differ by an exponentially small relative error.) The double sum above is close to $T_n(1)$: the ratio $T_n(1)/(\text{double sum})$ is $1+0.050$, $1+3.5\cdot10^{-4}$, $1+1.7\cdot10^{-6}$ for $n=40,80,120$. Also $T_n(1)=(1+o(1))\,2^{1/4}\sqrt{\frac2\pi}\,\vartheta_n\,n^{-1/2}\,2^{n^2/4+3n/2}$ with $\vartheta_n=\sum_{k\in\mathbb Z}2^{-(k+1/2)^2}$ for even and $\sum_{k\in\mathbb Z}2^{-k^2}$ for odd $n$. The exact values at $n=1000$ and $1001$ agree with this form.
 
-A shorter proof of the theorem of Kleitman and Rothschild is due to Brightwell, Pr\"omel and Steger \cite{BPS}. We could not open that paper, and we do not know whether the exponentially small error term at $z=1$ is new. We do not claim that it is. Pr\"omel, Steger and Taraz \cite{PST} study orders with a given proportion of comparable pairs, a model proposed by Dhar \cite{Dhar}; we know their paper only through the summary in \cite{GK}. There the weight counts all relations, not only links, and is positive. We found no earlier statement for complex weights per link, or for the whole path sum at a single coupling $b\notin2\pi\mathbb Z$ beyond \cite{CanA}.
+A shorter proof of the theorem of Kleitman and Rothschild is due to Brightwell, Pr\"omel and Steger \cite{BPS}. The exponentially small error term at $z=1$ is not new. It is due to that paper: there is a constant $C>1$ with $|\Omega_n|=(1+O(C^{-n}))\,T_n(1)$, as quoted in \cite[Section~5]{BL}, a survey of which one author is Brightwell, and in \cite[(1.2)]{Li}. We could not open the paper itself. Li \cite{Li} (19 December 2026) gives an asymptotic expansion of $|\Omega_n|$ to every fixed order, which shows that every $C<2/\sqrt3$ is allowed and $C=2/\sqrt3$ is not, and a formula with relative error $O(2^{-2n/3})$. So for labelled orders at $z=1$ our theorems contain nothing new; for isomorphism classes see Remark~\ref{bzero} and the theorem of Pr\"omel \cite{ProU} quoted there. Li does not treat weights per link or phases. Pr\"omel, Steger and Taraz \cite{PST} study orders with a given proportion of comparable pairs, a model proposed by Dhar \cite{Dhar}; we know their paper only through the summary in \cite{GK}. There the weight counts all relations, not only links, and is positive. We found no earlier statement for complex weights per link, or for the whole path sum at a single coupling $b\notin2\pi\mathbb Z$ beyond \cite{CanA}.
 
 For isomorphism classes at $z=1$ see Remark~\ref{bzero}.
 
@@ -966,7 +969,7 @@ The programs are in the folder \texttt{programs} of the repository. The proofs d
 \emph{Theorem~\ref{unl}.} One program proves the inequalities \ca1 to \ca7 with interval arithmetic, and checks the numbers in Remark~\ref{bzero}. A second one enumerates all orders with $n\le6$ and tests (\ref{burn}) for three choices of the weights, one of them the action for $d=4$ at $b=0.12$. A third one lists the diagrams that are fixed by a permutation in another way, for $10$ cycle types with $n=5$ and $n=6$. It finds the same numbers and the same sums $Z_n^\alpha$, and for the $6$ of these types with at least two fixed points it tests Lemma~\ref{exacts} and the statement that for a given $J$ all typical subsets $S$ of $\Fr(J,s)$ occur, with small thresholds. There is no counterexample. If cores are allowed to contain moved points, the last statement fails, as it must. The further steps of the expansion are not tested by this program.
 
 \emph{Theorem~\ref{main} and version 1.2.} One program tests the exact statements of version 1.2 on small cases: Lemmas~\ref{levels} and \ref{cubes} of this paper for all $219$ diagrams with $n=4$ and all $4231$ with $n=5$; the exact expansion for all diagrams with $n=4$ and small thresholds in place of $an$ and $\eta n$; the classification of pairs in Lemma~\ref{shortl} on random diagrams with $13$ to $16$ points, except for case (6), which needs large $n$. A second program treats $T_n$: its zeros, the comparison with the sum of Kleitman and Rothschild, and the numbers in Section~\ref{result}. A third program checks the constants of version 1.2.
-The numbers of orders for $n\le11$ come from the programs of \cite{CanB}, those for $12\le n\le18$ from the literature \cite{BM,OEIS}.
+The numbers of orders for $n\le11$ come from the programs of \cite{CanB}, those for $12\le n\le18$ and for $n=22$ from the literature \cite{BM,OEIS,Ay}. The number for $n=22$ passes congruences modulo $5$, $7$, $11$, $13$, $17$ and $19$ that follow from the numbers for $n\le18$.
 
 The estimates for large $n$ cannot be tested by computation at any size that can be reached.
 
@@ -996,8 +999,10 @@ The formal proof of Theorem~\ref{main} follows the proof in version 1.2, with sm
 AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
 
 \begin{thebibliography}{99}\itemsep0pt
+\bibitem{Ay} R.~Ayala, The number of labeled partial orders and topologies on 22 points, preprint, 15 December 2026, arXiv:2612.23733. The numbers for $19$, $20$ and $21$ points and their authors are cited there.
 \bibitem{BMS} J.~Balogh, R.~Morris, W.~Samotij, The method of hypergraph containers, Proc.\ ICM 2018, arXiv:1801.04584, Theorem 2.1.
 \bibitem{BD} D.~M.~T.~Benincasa, F.~Dowker, The scalar curvature of a causal set, Phys.\ Rev.\ Lett.\ 104 (2010) 181301, arXiv:1001.2725.
+\bibitem{BL} G.~Brightwell, M.~Luczak, The mathematics of causal sets, in: Recent Trends in Combinatorics, Springer, 2016, 339--365, arXiv:1510.05612.
 \bibitem{BPS} G.~Brightwell, H.~J.~Pr\"omel, A.~Steger, The average number of linear extensions of a partial order, J.\ Combin.\ Theory Ser.\ A 73 (1996) 193--206.
 \bibitem{BM} G.~Brinkmann, B.~D.~McKay, Posets on up to 16 points, Order 19 (2002) 147--179.
 \bibitem{CanA} A.~Canli, The path sum over all causal sets is smaller than the number of causal sets by a factor $2^{-cn^2}$, preprint, December 2026, \texttt{https://github.com/arhancanli/quantavane-causal-set-sum}.
@@ -1014,6 +1019,7 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{KR} D.~J.~Kleitman, B.~L.~Rothschild, Asymptotic enumeration of partial orders on a finite set, Trans.\ Amer.\ Math.\ Soc.\ 205 (1975) 205--220.
 \bibitem{LC} S.~Loomis, S.~Carlip, Suppression of non-manifold-like sets in the causal set path integral, arXiv:1709.00064.
 \bibitem{MSS} A.~Mathur, A.~A.~Singh, S.~Surya, Entropy and the link action in the causal set path-sum, arXiv:2009.07623.
+\bibitem{Li} L.~Li, An asymptotic expansion for the number of labelled partial orders, preprint, 19 December 2026, arXiv:2612.32254.
 \bibitem{OEIS} The On-Line Encyclopedia of Integer Sequences, sequences A001035 (numbers of labelled partial orders) and A000112 (numbers of isomorphism classes of partial orders).
 \bibitem{Pro} H.~J.~Pr\"omel, Aspects of asymptotic graph theory, 15th S\'eminaire Lotharingien, Publ.\ I.R.M.A.\ Strasbourg 340/S-15 (1987) 89--95.
 \bibitem{ProU} H.~J.~Pr\"omel, Counting unlabeled structures, J.\ Combin.\ Theory Ser.\ A 44 (1987) 83--93.

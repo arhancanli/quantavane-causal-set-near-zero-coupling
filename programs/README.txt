@@ -53,6 +53,7 @@ below are those of version 1.2 of the paper, commit 7e3362e of this repository.
    Its input link_polynomials.txt has the lines: n, number of links, number of labelled orders on n points with this number of links, for 2 <= n <= 11.
    The table comes from the program enumerate_orders.c in https://github.com/arhancanli/quantavane-causal-set-lower-bound . For n <= 5 it is computed again here.
    The numbers of all orders for n = 12..18 are quoted (sequence A001035 of the OEIS) and tested by 75 congruences modulo primes.
+   The number for n = 22 is quoted (R. Ayala, arXiv:2612.23733) and tested by 6 congruences.
 
 9. python3 check_lemmas.py                      15 to 30 seconds
    Exact tests of Lemmas 5, 6, 10, 11, 12, 13 and of formula (6) on small cases, with small thresholds in place of n/100. The same
