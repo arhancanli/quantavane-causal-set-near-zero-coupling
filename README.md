@@ -1,6 +1,6 @@
 # Three-layer orders dominate the causal set path sum near zero coupling
 
-**Arhan Canli** (Quantavane). Preprint, version 2.7, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 2.8, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 In causal set theory spacetime is a finite partial order, and quantum gravity is a sum Z(b) over all of them, weighted by exp(i b S). Here S is the link action (the number of links) or the Benincasa-Dowker-Glaser action in d = 2 or d = 4, scaled so that b is the phase per link. Z(b) runs over all partial orders on n labelled points. U(b) is the same sum over isomorphism classes, in which every causal set is counted once; the labels have no physical meaning.
 Almost all partial orders have three layers and do not look like a spacetime. Do the phases remove them from these sums?
@@ -30,6 +30,9 @@ The phases of N₁, N₂, N₃ may even be replaced by arbitrary numbers of modu
 So it does not matter for these results whether labelled orders or isomorphism classes are summed.
 
 Theorem 2 is proved in Lean 4. Theorem 1 is proved in Lean 4 for the link action, in the full range 0.12. For all actions of Theorem 1, also d = 2 and d = 4, and for Theorem 3, Lean covers b within 1/100 of 2πℤ, Theorem 3 with 2^(-n/1800) in place of 2^(-0.36 n). **The rest of Theorems 1 and 3 is not in Lean.** It is proved by hand, in full, in the paper, and uses two known results: the container theorem for triangle-free graphs and the count of partial orders by Kleitman and Rothschild.
+
+## New in version 2.8
+Wording only; no statement, proof, number or program is changed.
 
 ## New in version 2.7
 Corrections to the case b = 0: the exponentially small error is credited to Brightwell, Prömel and Steger, the expansion of Lim Li is cited, and the exact number of orders for n = 22 (R. Ayala) is added to the comparison at small n. The theorems, the proofs and the Lean files are those of version 2.5.
@@ -65,7 +68,7 @@ The proof by hand of Theorem 2 is in version 1.2 (commit [7e3362e](https://githu
 
 **Earlier work.** At b = 0 the theorem is that of Kleitman and Rothschild (1975) with another error term. A shorter proof is due to Brightwell, Prömel and Steger (1996); the exponentially small error at b = 0 is due to that paper, as quoted in Brightwell and Luczak ([arXiv:1510.05612](https://arxiv.org/abs/1510.05612), Section 5) and in Lim Li ([arXiv:2612.32254](https://arxiv.org/abs/2612.32254), 19 December 2026). We could not open the 1996 paper itself. Li gives an asymptotic expansion of the number of partial orders to every fixed order and a formula with relative error O(2^(-2n/3)); there are no phases or weights per link there.
 Loomis and Carlip (1709.00064), Mathur, Singh and Surya (2009.07623) and Carlip, Carlip and Surya (2209.00327, 2311.18238) studied parts of the sum. They find that typical layered orders, the dominant three-layer orders among them, are suppressed at larger couplings; the theorem here is about weak coupling and about the whole sum. For the whole sum there is an [upper bound](https://github.com/arhancanli/quantavane-causal-set-sum) and the lower bound for most small b in the paper mentioned above.
-At b = 0 Prömel (1987) proved that n! times the number of isomorphism classes of partial orders is the number of labelled orders up to an exponentially small relative error; we know his paper only through his own summary of it.
+At b = 0 Prömel (1987) proved that n! times the number of isomorphism classes of partial orders is the number of labelled orders up to an exponentially small relative error; we know that paper only through Prömel's own summary of it.
 Four preprints on Zenodo, all older than the first version of this paper, study exact sums over classes of layered orders; none treats the sum over all orders. S. Kaneko ([7 October 2026](https://doi.org/10.5281/zenodo.23128024)) finds a class of three-layer orders whose sum with the link action grows like exp(0.049 n²) at a coupling where the leading-order estimates predict suppression. An anonymous preprint ([2 December 2026](https://doi.org/10.5281/zenodo.24751936)) shows for two-layer orders that the exact sums do not follow the leading-order estimate; with each isomorphism class counted once, the sum is exponentially large in n² at phase π per link, and for infinitely many n on a set of couplings of positive measure in the window where suppression was predicted. D. Rozhkov ([6 December 2026](https://doi.org/10.5281/zenodo.24890587)) and D. V. Vi ([14 December 2026](https://doi.org/10.5281/zenodo.25191827)) study three-layer orders with the full action in d = 4. We found these works on 23 December 2026, after version 2.5 was public.
 If you know an earlier result of this kind, please open an issue and it will be credited.
 

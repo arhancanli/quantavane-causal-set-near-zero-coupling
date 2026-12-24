@@ -10,7 +10,7 @@
 \emergencystretch=1.5em
 \title{Three-layer orders dominate\\the causal set path sum near zero coupling}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 2.7, 24 December 2026}
+\date{Preprint, version 2.8, 24 December 2026}
 \begin{document}
 \maketitle
 
@@ -67,7 +67,10 @@ So the two natural sums over causal sets, with the weight $1$ for each isomorphi
 
 \medskip\noindent\textbf{What is proved in Lean.} Theorem~\ref{main} and the growth rate in Corollary~\ref{expo}(b) are proved in Lean~4, with $\delta$ not explicit. For the link action, $K=1$, Theorem~\ref{explicit} is proved in Lean~4 in its full range, with a smaller error: there is $n_0$ such that for all $n\ge n_0$ and all real $b$ at distance at most $0.12$ from $2\pi\mathbb Z$ one has $|Z_n(e^{ib})-T_n(e^{ib})|\le2^{-n/1000}|T_n(e^{ib})|$. For these $b$ the limit of $n^{-2}\log|Z_n|$, and $Z_n\ne0$ for $n\ge n_0$, are proved there too. This is a second proof of the statement. It is not a check of Sections \ref{conv} to \ref{end}. For all $K\le4$ and \emph{all} $w_1,w_2,w_3$ of modulus $1$ a part of Theorem~\ref{explicit} is proved in Lean~4: there is $n_0$ such that for all $n\ge n_0$, all real $b$ at distance at most $\frac1{100}$ from $2\pi\mathbb Z$ and all these $w_j$ one has $|Z_n(e^{ib},w)-T_n(e^{ib})|\le2^{-n/700}|T_n(e^{ib})|$. This contains the actions for $d=2$ and $d=4$. For the link action the error in this smaller range is $2^{-n/400}$. For these $b$ the limit of $n^{-2}\log|Z_n|$, and $Z_n\ne0$ for $n\ge n_0$, are also proved there. For the same $b$ and $w_j$ the first inequality of Theorem~\ref{unl} on isomorphism classes is proved in Lean~4 as it stands, and the second one with the weaker error $2^{-n/1800}$ in place of $2^{-0.36n}$; the limit of $n^{-2}\log|U_n|$ and $U_n\ne0$ for $n\ge n_0$ are proved too. The formal proof for isomorphism classes is not the proof given in Section~\ref{classes}. The number $n_0$ is not explicit. In $d=4$ the range around $b=0$ consists of the lengths $\ell\le0.078\,\ell_p$, about $0.39\sqrt{\hbar G}$; this conversion is not part of the formal statement. The following is \emph{not} proved in Lean: between $\frac1{100}$ and $0.12$, Theorem~\ref{explicit} for $2\le K\le4$, that is also for $d=2$ and $d=4$, and Theorem~\ref{unl}, also for the link action; the exponent $0.36$ in Theorem~\ref{unl}; and the statement on the orders that are not regular three-layer orders. Their proofs are by hand, with two quoted results (Theorem~\ref{EFR}, itself proved in Lean, and the count of Kleitman and Rothschild), and the numerical constants are checked by programs. Details are in the last sections.
 
-\subsection*{What is new in version 2.7}
+\subsection*{What is new in version 2.8}
+Wording only; no statement, proof, number or program is changed.
+
+\subsection*{What was new in version 2.7}
 Corrections to the case $z=1$, that is $b=0$. The exponentially small error term is known there; it is now credited to Brightwell, Pr\"omel and Steger \cite{BPS}, and the sharper expansion of Li \cite{Li} (19 December 2026) is cited. Versions up to 2.6 said that we did not know whether this error term was new, and that the numbers of orders are known for $n\le18$; they are known for $n\le22$ \cite{Ay}, and the table on small $n$ has a new column. The theorems, the proofs and the Lean files are those of version 2.5.
 
 \subsection*{What was new in version 2.6}
@@ -838,7 +841,7 @@ By the formula for $T_n(1)$ in Section~\ref{result} the second term is $(1+o(1))
 
 The exact values of $\frac{n!\,U_n(0)}{|\Omega_n|}-1$ are $0.761$, $0.588$, $0.409$, $0.276$, $0.185$, $0.124$ for $n=6,8,\dots,16$ \cite{BM,OEIS}; at $n=16$ the second term is $0.1115$.
 
-\emph{Earlier work.} That $n!\,U_n(0)/|\Omega_n|$ tends to $1$ exponentially fast, so that almost all partial orders have no automorphism except the identity, is due to Pr\"omel \cite{ProU}; in the summary \cite[p.~92]{Pro} the error is given as $O(2^{-n/4})$. We know \cite{ProU} only through this summary, which contains no proof. His theorem is for classes of structures with one binary relation that are closed under substructures and satisfy a growth condition; partial orders are one of his examples. We do not know whether the argument above is his. We have not searched the literature for the formula above, and we do not claim that it is new. With phases this argument is not available: the smaller sums have other phases, and absolute values lose the factor $2^{Ln^2/4}$.
+\emph{Earlier work.} That $n!\,U_n(0)/|\Omega_n|$ tends to $1$ exponentially fast, so that almost all partial orders have no automorphism except the identity, is due to Pr\"omel \cite{ProU}; in the summary \cite[p.~92]{Pro} the error is given as $O(2^{-n/4})$. We know \cite{ProU} only through this summary, which contains no proof. The theorem there is for classes of structures with one binary relation that are closed under substructures and satisfy a growth condition; partial orders are one of the examples given. We do not know whether the argument above is Pr\"omel's. We have not searched the literature for the formula above, and we do not claim that it is new. With phases this argument is not available: the smaller sums have other phases, and absolute values lose the factor $2^{Ln^2/4}$.
 \end{remark}
 
 \section{The inequalities between the constants}\label{table}
